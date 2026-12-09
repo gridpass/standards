@@ -1,0 +1,26 @@
+requirement_id,assertion,reference_vectors,reference_status,further_required_assessment,field_status
+FCC-001,Boundary,,INSPECTION/TEST OPEN,L0 boundary inspection; L3 site mapping,NOT RUN / NOT ACCEPTED
+FCC-002,Profile validation,schema and 12 invalid profile checks,PARTIAL REFERENCE PASS,L0 profile review; schema and semantic checks,NOT RUN / NOT ACCEPTED
+FCC-003,Units and boundary,L03-expiry-boundary; L16-outside-cap-range,PARTIAL REFERENCE PASS,P03; L2 calibrated unit/sign conversion,NOT RUN / NOT ACCEPTED
+FCC-004,Authority,L15-origin-unvalidated; L18-wrong-boundary-authority-epoch,PARTIAL REFERENCE PASS,L0 authority review; L2 interface assessment,NOT RUN / NOT ACCEPTED
+FCC-005,Valid command,L02-lower-cap; L14-duplicate-and-lower-sequence; L15-origin-unvalidated; L16-outside-cap-range; L17-interval-invalid; L18-wrong-boundary-authority-epoch; L19-malformed-command,PARTIAL REFERENCE PASS,P01; L2 actual protocol checks,NOT RUN / NOT ACCEPTED
+FCC-006,Atomic replacement,L02-lower-cap; L04-future-replacement; L13-restart-floor; L14-duplicate-and-lower-sequence; L22-future-command-rearm,PARTIAL REFERENCE PASS,P01/P03/P05; L2 persistent sequence verification,NOT RUN / NOT ACCEPTED
+FCC-007,Time validity,L03-expiry-boundary; L04-future-replacement; L06-invalid-clock; L13-restart-floor; L17-interval-invalid; L19-malformed-command; L21-restart-with-unknown-sequence-state,PARTIAL REFERENCE PASS,P03/P05; L2 time quality and restart tests,NOT RUN / NOT ACCEPTED
+FCC-008,Readiness,L05-link-fault-recovery; L07-meter-unavailable; L08-actuator-unavailable; L09-guard-unavailable; L10-owner-unavailable; L11-fallback_ready-unavailable; L12-commissioned-unavailable; L20-priority-fault-before-rearm,PARTIAL REFERENCE PASS,P02/P04/P06; L2 readiness sources/age,NOT RUN / NOT ACCEPTED
+FCC-009,Startup and arming,L01-start-and-rearm; L13-restart-floor; L20-priority-fault-before-rearm; L21-restart-with-unknown-sequence-state; L22-future-command-rearm,PARTIAL REFERENCE PASS,P02/P05; L2 enable interlocks,NOT RUN / NOT ACCEPTED
+FCC-010,Limit selection,L01-start-and-rearm; L02-lower-cap; L22-future-command-rearm,PARTIAL REFERENCE PASS,P01/P03; L2 real control target and limit verification,NOT RUN / NOT ACCEPTED
+FCC-011,Fault handling,L05-link-fault-recovery; L06-invalid-clock; L07-meter-unavailable; L08-actuator-unavailable; L09-guard-unavailable; L10-owner-unavailable; L11-fallback_ready-unavailable; L12-commissioned-unavailable; L20-priority-fault-before-rearm; L23-exclusive-owner-loss,PARTIAL REFERENCE PASS,P02/P04; L2 final response and timing,NOT RUN / NOT ACCEPTED
+FCC-012,Recovery,L03-expiry-boundary; L05-link-fault-recovery; L06-invalid-clock; L07-meter-unavailable; L08-actuator-unavailable; L09-guard-unavailable; L10-owner-unavailable; L11-fallback_ready-unavailable; L12-commissioned-unavailable,PARTIAL REFERENCE PASS,P02; L2 physical restoration,NOT RUN / NOT ACCEPTED
+FCC-013,Ownership and handover,L23-exclusive-owner-loss,PARTIAL REFERENCE PASS,P05; L2 ownership/handover,NOT RUN / NOT ACCEPTED
+FCC-014,Admission case,L11-fallback_ready-unavailable,PARTIAL REFERENCE PASS,P06; L0 feasibility and L2 duration trial,NOT RUN / NOT ACCEPTED
+FCC-015,Measured response,C01-deadline; C02-overlapping-reductions; C03-valid-increase; C04-no-transition; C05-transition-ceiling,PARTIAL REFERENCE PASS,P01/P02/P03/P04; L2 complete-chain response,NOT RUN / NOT ACCEPTED
+FCC-016,Measurement assurance,,INSPECTION/TEST OPEN,"P01/P07; L2 calibration, coverage and time quality",NOT RUN / NOT ACCEPTED
+FCC-017,Final action,L07-meter-unavailable; L08-actuator-unavailable; L09-guard-unavailable; L10-owner-unavailable; L12-commissioned-unavailable,PARTIAL REFERENCE PASS,P04/P06; L2 final element and common dependencies,NOT RUN / NOT ACCEPTED
+FCC-018,Restoration and service quality,,INSPECTION/TEST OPEN,P06; L2 ramp/recharge and customer service evidence,NOT RUN / NOT ACCEPTED
+FCC-019,Event records,,INSPECTION/TEST OPEN,L2 event-record inspection; P07 data review,NOT RUN / NOT ACCEPTED
+FCC-020,Coverage and uncertainty,M01-negative-test; M02-missing; M03-boundary; M04-all-compliant; M05-uncertainty-quality; M06-duplicate; M07-transition-ceiling; M08-unaligned; C01-deadline; C02-overlapping-reductions; C03-valid-increase; C04-no-transition; C05-transition-ceiling,PARTIAL REFERENCE PASS,P07; L2 independent instruments and resolution,NOT RUN / NOT ACCEPTED
+FCC-021,Evidence integrity and availability,,INSPECTION/TEST OPEN,L2 evidence custody and logging availability assessment,NOT RUN / NOT ACCEPTED
+FCC-022,Separate verdicts,M01-negative-test; M02-missing; M03-boundary; M04-all-compliant; M05-uncertainty-quality; M06-duplicate; M07-transition-ceiling; M08-unaligned; result schema checks,PARTIAL REFERENCE PASS,P04/P07; result-schema validation,NOT RUN / NOT ACCEPTED
+FCC-023,Claim scope,,INSPECTION/TEST OPEN,L0/L2/L3 claim-scope review,NOT RUN / NOT ACCEPTED
+FCC-024,Changes,,INSPECTION/TEST OPEN,P05; L0 change classification and L2 affected regression,NOT RUN / NOT ACCEPTED
+FCC-025,Operational responsibility,,INSPECTION/TEST OPEN,L0 commissioning/maintenance documentation; L3 site acceptance,NOT RUN / NOT ACCEPTED

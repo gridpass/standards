@@ -1,0 +1,2318 @@
+{
+  "logical": [
+    {
+      "id": "L01-start-and-rearm",
+      "requirements": [
+        "FCC-009",
+        "FCC-010"
+      ],
+      "steps": [
+        {
+          "t_ms": 0,
+          "expected": {
+            "mode": "INHIBITED",
+            "cap_w": 6000,
+            "armed": false,
+            "sequence_floor": 0,
+            "command": "NONE",
+            "rearm": "NONE"
+          }
+        },
+        {
+          "t_ms": 1,
+          "expected": {
+            "mode": "INHIBITED",
+            "cap_w": 6000,
+            "armed": false,
+            "sequence_floor": 0,
+            "command": "NONE",
+            "rearm": "REJECT"
+          },
+          "rearm": true
+        },
+        {
+          "t_ms": 2,
+          "expected": {
+            "mode": "INHIBITED",
+            "cap_w": 6000,
+            "armed": false,
+            "sequence_floor": 1,
+            "command": "ACCEPT",
+            "rearm": "NONE"
+          },
+          "cmd": {
+            "edition": "0.2",
+            "connection_id": "LAB-POC-01",
+            "authority_id": "LAB-AUTH",
+            "epoch": "LAB-EPOCH-01",
+            "sequence": 1,
+            "from_utc_ms": 1800000000000,
+            "until_utc_ms": 1800000010000,
+            "cap_w": 10000
+          },
+          "origin_valid": true
+        },
+        {
+          "t_ms": 3,
+          "expected": {
+            "mode": "ENFORCING",
+            "cap_w": 10000,
+            "armed": true,
+            "sequence_floor": 1,
+            "command": "NONE",
+            "rearm": "ACCEPT"
+          },
+          "rearm": true
+        }
+      ]
+    },
+    {
+      "id": "L02-lower-cap",
+      "requirements": [
+        "FCC-005",
+        "FCC-006",
+        "FCC-010"
+      ],
+      "steps": [
+        {
+          "t_ms": 0,
+          "expected": {
+            "mode": "ENFORCING",
+            "cap_w": 10000,
+            "armed": true,
+            "sequence_floor": 1,
+            "command": "ACCEPT",
+            "rearm": "ACCEPT"
+          },
+          "cmd": {
+            "edition": "0.2",
+            "connection_id": "LAB-POC-01",
+            "authority_id": "LAB-AUTH",
+            "epoch": "LAB-EPOCH-01",
+            "sequence": 1,
+            "from_utc_ms": 1800000000000,
+            "until_utc_ms": 1800000010000,
+            "cap_w": 10000
+          },
+          "origin_valid": true,
+          "rearm": true
+        },
+        {
+          "t_ms": 1000,
+          "expected": {
+            "mode": "ENFORCING",
+            "cap_w": 6500,
+            "armed": true,
+            "sequence_floor": 2,
+            "command": "ACCEPT",
+            "rearm": "NONE"
+          },
+          "cmd": {
+            "edition": "0.2",
+            "connection_id": "LAB-POC-01",
+            "authority_id": "LAB-AUTH",
+            "epoch": "LAB-EPOCH-01",
+            "sequence": 2,
+            "from_utc_ms": 1800000000000,
+            "until_utc_ms": 1800000010000,
+            "cap_w": 6500
+          },
+          "origin_valid": true
+        }
+      ]
+    },
+    {
+      "id": "L03-expiry-boundary",
+      "requirements": [
+        "FCC-003",
+        "FCC-007",
+        "FCC-012"
+      ],
+      "steps": [
+        {
+          "t_ms": 0,
+          "expected": {
+            "mode": "ENFORCING",
+            "cap_w": 10000,
+            "armed": true,
+            "sequence_floor": 1,
+            "command": "ACCEPT",
+            "rearm": "ACCEPT"
+          },
+          "cmd": {
+            "edition": "0.2",
+            "connection_id": "LAB-POC-01",
+            "authority_id": "LAB-AUTH",
+            "epoch": "LAB-EPOCH-01",
+            "sequence": 1,
+            "from_utc_ms": 1800000000000,
+            "until_utc_ms": 1800000010000,
+            "cap_w": 10000
+          },
+          "origin_valid": true,
+          "rearm": true
+        },
+        {
+          "t_ms": 9999,
+          "expected": {
+            "mode": "ENFORCING",
+            "cap_w": 10000,
+            "armed": true,
+            "sequence_floor": 1,
+            "command": "NONE",
+            "rearm": "NONE"
+          }
+        },
+        {
+          "t_ms": 10000,
+          "expected": {
+            "mode": "FALLBACK",
+            "cap_w": 6000,
+            "armed": true,
+            "sequence_floor": 1,
+            "command": "NONE",
+            "rearm": "NONE"
+          }
+        },
+        {
+          "t_ms": 10001,
+          "expected": {
+            "mode": "ENFORCING",
+            "cap_w": 9000,
+            "armed": true,
+            "sequence_floor": 2,
+            "command": "ACCEPT",
+            "rearm": "NONE"
+          },
+          "cmd": {
+            "edition": "0.2",
+            "connection_id": "LAB-POC-01",
+            "authority_id": "LAB-AUTH",
+            "epoch": "LAB-EPOCH-01",
+            "sequence": 2,
+            "from_utc_ms": 1800000010001,
+            "until_utc_ms": 1800000020000,
+            "cap_w": 9000
+          },
+          "origin_valid": true
+        }
+      ]
+    },
+    {
+      "id": "L04-future-replacement",
+      "requirements": [
+        "FCC-006",
+        "FCC-007"
+      ],
+      "steps": [
+        {
+          "t_ms": 0,
+          "expected": {
+            "mode": "ENFORCING",
+            "cap_w": 10000,
+            "armed": true,
+            "sequence_floor": 1,
+            "command": "ACCEPT",
+            "rearm": "ACCEPT"
+          },
+          "cmd": {
+            "edition": "0.2",
+            "connection_id": "LAB-POC-01",
+            "authority_id": "LAB-AUTH",
+            "epoch": "LAB-EPOCH-01",
+            "sequence": 1,
+            "from_utc_ms": 1800000000000,
+            "until_utc_ms": 1800000010000,
+            "cap_w": 10000
+          },
+          "origin_valid": true,
+          "rearm": true
+        },
+        {
+          "t_ms": 1000,
+          "expected": {
+            "mode": "FALLBACK",
+            "cap_w": 6000,
+            "armed": true,
+            "sequence_floor": 2,
+            "command": "ACCEPT",
+            "rearm": "NONE"
+          },
+          "cmd": {
+            "edition": "0.2",
+            "connection_id": "LAB-POC-01",
+            "authority_id": "LAB-AUTH",
+            "epoch": "LAB-EPOCH-01",
+            "sequence": 2,
+            "from_utc_ms": 1800000003000,
+            "until_utc_ms": 1800000005000,
+            "cap_w": 10000
+          },
+          "origin_valid": true
+        },
+        {
+          "t_ms": 2999,
+          "expected": {
+            "mode": "FALLBACK",
+            "cap_w": 6000,
+            "armed": true,
+            "sequence_floor": 2,
+            "command": "NONE",
+            "rearm": "NONE"
+          }
+        },
+        {
+          "t_ms": 3000,
+          "expected": {
+            "mode": "ENFORCING",
+            "cap_w": 10000,
+            "armed": true,
+            "sequence_floor": 2,
+            "command": "NONE",
+            "rearm": "NONE"
+          }
+        },
+        {
+          "t_ms": 5000,
+          "expected": {
+            "mode": "FALLBACK",
+            "cap_w": 6000,
+            "armed": true,
+            "sequence_floor": 2,
+            "command": "NONE",
+            "rearm": "NONE"
+          }
+        }
+      ]
+    },
+    {
+      "id": "L05-link-fault-recovery",
+      "requirements": [
+        "FCC-008",
+        "FCC-011",
+        "FCC-012"
+      ],
+      "steps": [
+        {
+          "t_ms": 0,
+          "expected": {
+            "mode": "ENFORCING",
+            "cap_w": 10000,
+            "armed": true,
+            "sequence_floor": 1,
+            "command": "ACCEPT",
+            "rearm": "ACCEPT"
+          },
+          "cmd": {
+            "edition": "0.2",
+            "connection_id": "LAB-POC-01",
+            "authority_id": "LAB-AUTH",
+            "epoch": "LAB-EPOCH-01",
+            "sequence": 1,
+            "from_utc_ms": 1800000000000,
+            "until_utc_ms": 1800000010000,
+            "cap_w": 10000
+          },
+          "origin_valid": true,
+          "rearm": true
+        },
+        {
+          "t_ms": 1000,
+          "expected": {
+            "mode": "FALLBACK",
+            "cap_w": 6000,
+            "armed": false,
+            "sequence_floor": 1,
+            "command": "NONE",
+            "rearm": "NONE"
+          },
+          "ready": {
+            "link": false
+          }
+        },
+        {
+          "t_ms": 1100,
+          "expected": {
+            "mode": "FALLBACK",
+            "cap_w": 6000,
+            "armed": false,
+            "sequence_floor": 1,
+            "command": "REJECT",
+            "rearm": "NONE"
+          },
+          "cmd": {
+            "edition": "0.2",
+            "connection_id": "LAB-POC-01",
+            "authority_id": "LAB-AUTH",
+            "epoch": "LAB-EPOCH-01",
+            "sequence": 2,
+            "from_utc_ms": 1800000000000,
+            "until_utc_ms": 1800000010000,
+            "cap_w": 10000
+          },
+          "origin_valid": true
+        },
+        {
+          "t_ms": 2000,
+          "expected": {
+            "mode": "INHIBITED",
+            "cap_w": 6000,
+            "armed": false,
+            "sequence_floor": 1,
+            "command": "NONE",
+            "rearm": "NONE"
+          },
+          "ready": {
+            "link": true
+          }
+        },
+        {
+          "t_ms": 2100,
+          "expected": {
+            "mode": "INHIBITED",
+            "cap_w": 6000,
+            "armed": false,
+            "sequence_floor": 1,
+            "command": "NONE",
+            "rearm": "REJECT"
+          },
+          "rearm": true
+        },
+        {
+          "t_ms": 2200,
+          "expected": {
+            "mode": "INHIBITED",
+            "cap_w": 6000,
+            "armed": false,
+            "sequence_floor": 2,
+            "command": "ACCEPT",
+            "rearm": "NONE"
+          },
+          "cmd": {
+            "edition": "0.2",
+            "connection_id": "LAB-POC-01",
+            "authority_id": "LAB-AUTH",
+            "epoch": "LAB-EPOCH-01",
+            "sequence": 2,
+            "from_utc_ms": 1800000002200,
+            "until_utc_ms": 1800000008000,
+            "cap_w": 10000
+          },
+          "origin_valid": true
+        },
+        {
+          "t_ms": 2300,
+          "expected": {
+            "mode": "ENFORCING",
+            "cap_w": 10000,
+            "armed": true,
+            "sequence_floor": 2,
+            "command": "NONE",
+            "rearm": "ACCEPT"
+          },
+          "rearm": true
+        }
+      ]
+    },
+    {
+      "id": "L06-invalid-clock",
+      "requirements": [
+        "FCC-007",
+        "FCC-011",
+        "FCC-012"
+      ],
+      "steps": [
+        {
+          "t_ms": 0,
+          "expected": {
+            "mode": "ENFORCING",
+            "cap_w": 10000,
+            "armed": true,
+            "sequence_floor": 1,
+            "command": "ACCEPT",
+            "rearm": "ACCEPT"
+          },
+          "cmd": {
+            "edition": "0.2",
+            "connection_id": "LAB-POC-01",
+            "authority_id": "LAB-AUTH",
+            "epoch": "LAB-EPOCH-01",
+            "sequence": 1,
+            "from_utc_ms": 1800000000000,
+            "until_utc_ms": 1800000010000,
+            "cap_w": 10000
+          },
+          "origin_valid": true,
+          "rearm": true
+        },
+        {
+          "t_ms": 1000,
+          "expected": {
+            "mode": "FALLBACK",
+            "cap_w": 6000,
+            "armed": false,
+            "sequence_floor": 1,
+            "command": "NONE",
+            "rearm": "NONE"
+          },
+          "ready": {
+            "clock": false
+          }
+        },
+        {
+          "t_ms": 2000,
+          "expected": {
+            "mode": "INHIBITED",
+            "cap_w": 6000,
+            "armed": false,
+            "sequence_floor": 1,
+            "command": "NONE",
+            "rearm": "NONE"
+          },
+          "ready": {
+            "clock": true
+          }
+        },
+        {
+          "t_ms": 2100,
+          "expected": {
+            "mode": "INHIBITED",
+            "cap_w": 6000,
+            "armed": false,
+            "sequence_floor": 1,
+            "command": "NONE",
+            "rearm": "REJECT"
+          },
+          "rearm": true
+        }
+      ]
+    },
+    {
+      "id": "L07-meter-unavailable",
+      "requirements": [
+        "FCC-008",
+        "FCC-011",
+        "FCC-012",
+        "FCC-017"
+      ],
+      "steps": [
+        {
+          "t_ms": 0,
+          "expected": {
+            "mode": "ENFORCING",
+            "cap_w": 10000,
+            "armed": true,
+            "sequence_floor": 1,
+            "command": "ACCEPT",
+            "rearm": "ACCEPT"
+          },
+          "cmd": {
+            "edition": "0.2",
+            "connection_id": "LAB-POC-01",
+            "authority_id": "LAB-AUTH",
+            "epoch": "LAB-EPOCH-01",
+            "sequence": 1,
+            "from_utc_ms": 1800000000000,
+            "until_utc_ms": 1800000010000,
+            "cap_w": 10000
+          },
+          "origin_valid": true,
+          "rearm": true
+        },
+        {
+          "t_ms": 1000,
+          "expected": {
+            "mode": "PROTECTIVE_REQUESTED",
+            "cap_w": 6000,
+            "armed": false,
+            "sequence_floor": 1,
+            "command": "NONE",
+            "rearm": "NONE"
+          },
+          "ready": {
+            "meter": false
+          }
+        },
+        {
+          "t_ms": 1100,
+          "expected": {
+            "mode": "PROTECTIVE_REQUESTED",
+            "cap_w": 6000,
+            "armed": false,
+            "sequence_floor": 1,
+            "command": "REJECT",
+            "rearm": "REJECT"
+          },
+          "cmd": {
+            "edition": "0.2",
+            "connection_id": "LAB-POC-01",
+            "authority_id": "LAB-AUTH",
+            "epoch": "LAB-EPOCH-01",
+            "sequence": 2,
+            "from_utc_ms": 1800000000000,
+            "until_utc_ms": 1800000010000,
+            "cap_w": 10000
+          },
+          "origin_valid": true,
+          "rearm": true
+        },
+        {
+          "t_ms": 2000,
+          "expected": {
+            "mode": "INHIBITED",
+            "cap_w": 6000,
+            "armed": false,
+            "sequence_floor": 1,
+            "command": "NONE",
+            "rearm": "NONE"
+          },
+          "ready": {
+            "meter": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "L08-actuator-unavailable",
+      "requirements": [
+        "FCC-008",
+        "FCC-011",
+        "FCC-012",
+        "FCC-017"
+      ],
+      "steps": [
+        {
+          "t_ms": 0,
+          "expected": {
+            "mode": "ENFORCING",
+            "cap_w": 10000,
+            "armed": true,
+            "sequence_floor": 1,
+            "command": "ACCEPT",
+            "rearm": "ACCEPT"
+          },
+          "cmd": {
+            "edition": "0.2",
+            "connection_id": "LAB-POC-01",
+            "authority_id": "LAB-AUTH",
+            "epoch": "LAB-EPOCH-01",
+            "sequence": 1,
+            "from_utc_ms": 1800000000000,
+            "until_utc_ms": 1800000010000,
+            "cap_w": 10000
+          },
+          "origin_valid": true,
+          "rearm": true
+        },
+        {
+          "t_ms": 1000,
+          "expected": {
+            "mode": "PROTECTIVE_REQUESTED",
+            "cap_w": 6000,
+            "armed": false,
+            "sequence_floor": 1,
+            "command": "NONE",
+            "rearm": "NONE"
+          },
+          "ready": {
+            "actuator": false
+          }
+        },
+        {
+          "t_ms": 1100,
+          "expected": {
+            "mode": "PROTECTIVE_REQUESTED",
+            "cap_w": 6000,
+            "armed": false,
+            "sequence_floor": 1,
+            "command": "REJECT",
+            "rearm": "REJECT"
+          },
+          "cmd": {
+            "edition": "0.2",
+            "connection_id": "LAB-POC-01",
+            "authority_id": "LAB-AUTH",
+            "epoch": "LAB-EPOCH-01",
+            "sequence": 2,
+            "from_utc_ms": 1800000000000,
+            "until_utc_ms": 1800000010000,
+            "cap_w": 10000
+          },
+          "origin_valid": true,
+          "rearm": true
+        },
+        {
+          "t_ms": 2000,
+          "expected": {
+            "mode": "INHIBITED",
+            "cap_w": 6000,
+            "armed": false,
+            "sequence_floor": 1,
+            "command": "NONE",
+            "rearm": "NONE"
+          },
+          "ready": {
+            "actuator": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "L09-guard-unavailable",
+      "requirements": [
+        "FCC-008",
+        "FCC-011",
+        "FCC-012",
+        "FCC-017"
+      ],
+      "steps": [
+        {
+          "t_ms": 0,
+          "expected": {
+            "mode": "ENFORCING",
+            "cap_w": 10000,
+            "armed": true,
+            "sequence_floor": 1,
+            "command": "ACCEPT",
+            "rearm": "ACCEPT"
+          },
+          "cmd": {
+            "edition": "0.2",
+            "connection_id": "LAB-POC-01",
+            "authority_id": "LAB-AUTH",
+            "epoch": "LAB-EPOCH-01",
+            "sequence": 1,
+            "from_utc_ms": 1800000000000,
+            "until_utc_ms": 1800000010000,
+            "cap_w": 10000
+          },
+          "origin_valid": true,
+          "rearm": true
+        },
+        {
+          "t_ms": 1000,
+          "expected": {
+            "mode": "PROTECTIVE_REQUESTED",
+            "cap_w": 6000,
+            "armed": false,
+            "sequence_floor": 1,
+            "command": "NONE",
+            "rearm": "NONE"
+          },
+          "ready": {
+            "guard": false
+          }
+        },
+        {
+          "t_ms": 1100,
+          "expected": {
+            "mode": "PROTECTIVE_REQUESTED",
+            "cap_w": 6000,
+            "armed": false,
+            "sequence_floor": 1,
+            "command": "REJECT",
+            "rearm": "REJECT"
+          },
+          "cmd": {
+            "edition": "0.2",
+            "connection_id": "LAB-POC-01",
+            "authority_id": "LAB-AUTH",
+            "epoch": "LAB-EPOCH-01",
+            "sequence": 2,
+            "from_utc_ms": 1800000000000,
+            "until_utc_ms": 1800000010000,
+            "cap_w": 10000
+          },
+          "origin_valid": true,
+          "rearm": true
+        },
+        {
+          "t_ms": 2000,
+          "expected": {
+            "mode": "INHIBITED",
+            "cap_w": 6000,
+            "armed": false,
+            "sequence_floor": 1,
+            "command": "NONE",
+            "rearm": "NONE"
+          },
+          "ready": {
+            "guard": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "L10-owner-unavailable",
+      "requirements": [
+        "FCC-008",
+        "FCC-011",
+        "FCC-012",
+        "FCC-017"
+      ],
+      "steps": [
+        {
+          "t_ms": 0,
+          "expected": {
+            "mode": "ENFORCING",
+            "cap_w": 10000,
+            "armed": true,
+            "sequence_floor": 1,
+            "command": "ACCEPT",
+            "rearm": "ACCEPT"
+          },
+          "cmd": {
+            "edition": "0.2",
+            "connection_id": "LAB-POC-01",
+            "authority_id": "LAB-AUTH",
+            "epoch": "LAB-EPOCH-01",
+            "sequence": 1,
+            "from_utc_ms": 1800000000000,
+            "until_utc_ms": 1800000010000,
+            "cap_w": 10000
+          },
+          "origin_valid": true,
+          "rearm": true
+        },
+        {
+          "t_ms": 1000,
+          "expected": {
+            "mode": "PROTECTIVE_REQUESTED",
+            "cap_w": 6000,
+            "armed": false,
+            "sequence_floor": 1,
+            "command": "NONE",
+            "rearm": "NONE"
+          },
+          "ready": {
+            "owner": false
+          }
+        },
+        {
+          "t_ms": 1100,
+          "expected": {
+            "mode": "PROTECTIVE_REQUESTED",
+            "cap_w": 6000,
+            "armed": false,
+            "sequence_floor": 1,
+            "command": "REJECT",
+            "rearm": "REJECT"
+          },
+          "cmd": {
+            "edition": "0.2",
+            "connection_id": "LAB-POC-01",
+            "authority_id": "LAB-AUTH",
+            "epoch": "LAB-EPOCH-01",
+            "sequence": 2,
+            "from_utc_ms": 1800000000000,
+            "until_utc_ms": 1800000010000,
+            "cap_w": 10000
+          },
+          "origin_valid": true,
+          "rearm": true
+        },
+        {
+          "t_ms": 2000,
+          "expected": {
+            "mode": "INHIBITED",
+            "cap_w": 6000,
+            "armed": false,
+            "sequence_floor": 1,
+            "command": "NONE",
+            "rearm": "NONE"
+          },
+          "ready": {
+            "owner": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "L11-fallback_ready-unavailable",
+      "requirements": [
+        "FCC-008",
+        "FCC-011",
+        "FCC-012",
+        "FCC-014"
+      ],
+      "steps": [
+        {
+          "t_ms": 0,
+          "expected": {
+            "mode": "ENFORCING",
+            "cap_w": 10000,
+            "armed": true,
+            "sequence_floor": 1,
+            "command": "ACCEPT",
+            "rearm": "ACCEPT"
+          },
+          "cmd": {
+            "edition": "0.2",
+            "connection_id": "LAB-POC-01",
+            "authority_id": "LAB-AUTH",
+            "epoch": "LAB-EPOCH-01",
+            "sequence": 1,
+            "from_utc_ms": 1800000000000,
+            "until_utc_ms": 1800000010000,
+            "cap_w": 10000
+          },
+          "origin_valid": true,
+          "rearm": true
+        },
+        {
+          "t_ms": 1000,
+          "expected": {
+            "mode": "PROTECTIVE_REQUESTED",
+            "cap_w": 6000,
+            "armed": false,
+            "sequence_floor": 1,
+            "command": "NONE",
+            "rearm": "NONE"
+          },
+          "ready": {
+            "fallback_ready": false
+          }
+        },
+        {
+          "t_ms": 1100,
+          "expected": {
+            "mode": "PROTECTIVE_REQUESTED",
+            "cap_w": 6000,
+            "armed": false,
+            "sequence_floor": 1,
+            "command": "REJECT",
+            "rearm": "REJECT"
+          },
+          "cmd": {
+            "edition": "0.2",
+            "connection_id": "LAB-POC-01",
+            "authority_id": "LAB-AUTH",
+            "epoch": "LAB-EPOCH-01",
+            "sequence": 2,
+            "from_utc_ms": 1800000000000,
+            "until_utc_ms": 1800000010000,
+            "cap_w": 10000
+          },
+          "origin_valid": true,
+          "rearm": true
+        },
+        {
+          "t_ms": 2000,
+          "expected": {
+            "mode": "INHIBITED",
+            "cap_w": 6000,
+            "armed": false,
+            "sequence_floor": 1,
+            "command": "NONE",
+            "rearm": "NONE"
+          },
+          "ready": {
+            "fallback_ready": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "L12-commissioned-unavailable",
+      "requirements": [
+        "FCC-008",
+        "FCC-011",
+        "FCC-012",
+        "FCC-017"
+      ],
+      "steps": [
+        {
+          "t_ms": 0,
+          "expected": {
+            "mode": "ENFORCING",
+            "cap_w": 10000,
+            "armed": true,
+            "sequence_floor": 1,
+            "command": "ACCEPT",
+            "rearm": "ACCEPT"
+          },
+          "cmd": {
+            "edition": "0.2",
+            "connection_id": "LAB-POC-01",
+            "authority_id": "LAB-AUTH",
+            "epoch": "LAB-EPOCH-01",
+            "sequence": 1,
+            "from_utc_ms": 1800000000000,
+            "until_utc_ms": 1800000010000,
+            "cap_w": 10000
+          },
+          "origin_valid": true,
+          "rearm": true
+        },
+        {
+          "t_ms": 1000,
+          "expected": {
+            "mode": "PROTECTIVE_REQUESTED",
+            "cap_w": 6000,
+            "armed": false,
+            "sequence_floor": 1,
+            "command": "NONE",
+            "rearm": "NONE"
+          },
+          "ready": {
+            "commissioned": false
+          }
+        },
+        {
+          "t_ms": 1100,
+          "expected": {
+            "mode": "PROTECTIVE_REQUESTED",
+            "cap_w": 6000,
+            "armed": false,
+            "sequence_floor": 1,
+            "command": "REJECT",
+            "rearm": "REJECT"
+          },
+          "cmd": {
+            "edition": "0.2",
+            "connection_id": "LAB-POC-01",
+            "authority_id": "LAB-AUTH",
+            "epoch": "LAB-EPOCH-01",
+            "sequence": 2,
+            "from_utc_ms": 1800000000000,
+            "until_utc_ms": 1800000010000,
+            "cap_w": 10000
+          },
+          "origin_valid": true,
+          "rearm": true
+        },
+        {
+          "t_ms": 2000,
+          "expected": {
+            "mode": "INHIBITED",
+            "cap_w": 6000,
+            "armed": false,
+            "sequence_floor": 1,
+            "command": "NONE",
+            "rearm": "NONE"
+          },
+          "ready": {
+            "commissioned": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "L13-restart-floor",
+      "requirements": [
+        "FCC-006",
+        "FCC-007",
+        "FCC-009"
+      ],
+      "steps": [
+        {
+          "t_ms": 0,
+          "expected": {
+            "mode": "ENFORCING",
+            "cap_w": 10000,
+            "armed": true,
+            "sequence_floor": 10,
+            "command": "ACCEPT",
+            "rearm": "ACCEPT"
+          },
+          "cmd": {
+            "edition": "0.2",
+            "connection_id": "LAB-POC-01",
+            "authority_id": "LAB-AUTH",
+            "epoch": "LAB-EPOCH-01",
+            "sequence": 10,
+            "from_utc_ms": 1800000000000,
+            "until_utc_ms": 1800000010000,
+            "cap_w": 10000
+          },
+          "origin_valid": true,
+          "rearm": true
+        },
+        {
+          "t_ms": 1000,
+          "expected": {
+            "mode": "INHIBITED",
+            "cap_w": 6000,
+            "armed": false,
+            "sequence_floor": 10,
+            "command": "NONE",
+            "rearm": "NONE"
+          },
+          "restart": true
+        },
+        {
+          "t_ms": 1100,
+          "expected": {
+            "mode": "INHIBITED",
+            "cap_w": 6000,
+            "armed": false,
+            "sequence_floor": 10,
+            "command": "REJECT",
+            "rearm": "NONE"
+          },
+          "cmd": {
+            "edition": "0.2",
+            "connection_id": "LAB-POC-01",
+            "authority_id": "LAB-AUTH",
+            "epoch": "LAB-EPOCH-01",
+            "sequence": 10,
+            "from_utc_ms": 1800000000000,
+            "until_utc_ms": 1800000010000,
+            "cap_w": 10000
+          },
+          "origin_valid": true
+        },
+        {
+          "t_ms": 1200,
+          "expected": {
+            "mode": "INHIBITED",
+            "cap_w": 6000,
+            "armed": false,
+            "sequence_floor": 11,
+            "command": "ACCEPT",
+            "rearm": "NONE"
+          },
+          "cmd": {
+            "edition": "0.2",
+            "connection_id": "LAB-POC-01",
+            "authority_id": "LAB-AUTH",
+            "epoch": "LAB-EPOCH-01",
+            "sequence": 11,
+            "from_utc_ms": 1800000000000,
+            "until_utc_ms": 1800000010000,
+            "cap_w": 10000
+          },
+          "origin_valid": true
+        },
+        {
+          "t_ms": 1300,
+          "expected": {
+            "mode": "ENFORCING",
+            "cap_w": 10000,
+            "armed": true,
+            "sequence_floor": 11,
+            "command": "NONE",
+            "rearm": "ACCEPT"
+          },
+          "rearm": true
+        }
+      ]
+    },
+    {
+      "id": "L14-duplicate-and-lower-sequence",
+      "requirements": [
+        "FCC-005",
+        "FCC-006"
+      ],
+      "steps": [
+        {
+          "t_ms": 0,
+          "expected": {
+            "mode": "ENFORCING",
+            "cap_w": 10000,
+            "armed": true,
+            "sequence_floor": 5,
+            "command": "ACCEPT",
+            "rearm": "ACCEPT"
+          },
+          "cmd": {
+            "edition": "0.2",
+            "connection_id": "LAB-POC-01",
+            "authority_id": "LAB-AUTH",
+            "epoch": "LAB-EPOCH-01",
+            "sequence": 5,
+            "from_utc_ms": 1800000000000,
+            "until_utc_ms": 1800000010000,
+            "cap_w": 10000
+          },
+          "origin_valid": true,
+          "rearm": true
+        },
+        {
+          "t_ms": 1000,
+          "expected": {
+            "mode": "ENFORCING",
+            "cap_w": 10000,
+            "armed": true,
+            "sequence_floor": 5,
+            "command": "REJECT",
+            "rearm": "NONE"
+          },
+          "cmd": {
+            "edition": "0.2",
+            "connection_id": "LAB-POC-01",
+            "authority_id": "LAB-AUTH",
+            "epoch": "LAB-EPOCH-01",
+            "sequence": 5,
+            "from_utc_ms": 1800000000000,
+            "until_utc_ms": 1800000010000,
+            "cap_w": 6000
+          },
+          "origin_valid": true
+        },
+        {
+          "t_ms": 1100,
+          "expected": {
+            "mode": "ENFORCING",
+            "cap_w": 10000,
+            "armed": true,
+            "sequence_floor": 5,
+            "command": "REJECT",
+            "rearm": "NONE"
+          },
+          "cmd": {
+            "edition": "0.2",
+            "connection_id": "LAB-POC-01",
+            "authority_id": "LAB-AUTH",
+            "epoch": "LAB-EPOCH-01",
+            "sequence": 4,
+            "from_utc_ms": 1800000000000,
+            "until_utc_ms": 1800000010000,
+            "cap_w": 6000
+          },
+          "origin_valid": true
+        }
+      ]
+    },
+    {
+      "id": "L15-origin-unvalidated",
+      "requirements": [
+        "FCC-004",
+        "FCC-005"
+      ],
+      "steps": [
+        {
+          "t_ms": 0,
+          "expected": {
+            "mode": "ENFORCING",
+            "cap_w": 7000,
+            "armed": true,
+            "sequence_floor": 1,
+            "command": "ACCEPT",
+            "rearm": "ACCEPT"
+          },
+          "cmd": {
+            "edition": "0.2",
+            "connection_id": "LAB-POC-01",
+            "authority_id": "LAB-AUTH",
+            "epoch": "LAB-EPOCH-01",
+            "sequence": 1,
+            "from_utc_ms": 1800000000000,
+            "until_utc_ms": 1800000010000,
+            "cap_w": 7000
+          },
+          "origin_valid": true,
+          "rearm": true
+        },
+        {
+          "t_ms": 1000,
+          "expected": {
+            "mode": "ENFORCING",
+            "cap_w": 7000,
+            "armed": true,
+            "sequence_floor": 1,
+            "command": "REJECT",
+            "rearm": "NONE"
+          },
+          "cmd": {
+            "edition": "0.2",
+            "connection_id": "LAB-POC-01",
+            "authority_id": "LAB-AUTH",
+            "epoch": "LAB-EPOCH-01",
+            "sequence": 2,
+            "from_utc_ms": 1800000000000,
+            "until_utc_ms": 1800000010000,
+            "cap_w": 10000
+          },
+          "origin_valid": false
+        }
+      ]
+    },
+    {
+      "id": "L16-outside-cap-range",
+      "requirements": [
+        "FCC-003",
+        "FCC-005"
+      ],
+      "steps": [
+        {
+          "t_ms": 0,
+          "expected": {
+            "mode": "ENFORCING",
+            "cap_w": 7000,
+            "armed": true,
+            "sequence_floor": 1,
+            "command": "ACCEPT",
+            "rearm": "ACCEPT"
+          },
+          "cmd": {
+            "edition": "0.2",
+            "connection_id": "LAB-POC-01",
+            "authority_id": "LAB-AUTH",
+            "epoch": "LAB-EPOCH-01",
+            "sequence": 1,
+            "from_utc_ms": 1800000000000,
+            "until_utc_ms": 1800000010000,
+            "cap_w": 7000
+          },
+          "origin_valid": true,
+          "rearm": true
+        },
+        {
+          "t_ms": 1000,
+          "expected": {
+            "mode": "ENFORCING",
+            "cap_w": 7000,
+            "armed": true,
+            "sequence_floor": 1,
+            "command": "REJECT",
+            "rearm": "NONE"
+          },
+          "cmd": {
+            "edition": "0.2",
+            "connection_id": "LAB-POC-01",
+            "authority_id": "LAB-AUTH",
+            "epoch": "LAB-EPOCH-01",
+            "sequence": 2,
+            "from_utc_ms": 1800000000000,
+            "until_utc_ms": 1800000010000,
+            "cap_w": 10001
+          },
+          "origin_valid": true
+        },
+        {
+          "t_ms": 1100,
+          "expected": {
+            "mode": "ENFORCING",
+            "cap_w": 7000,
+            "armed": true,
+            "sequence_floor": 1,
+            "command": "REJECT",
+            "rearm": "NONE"
+          },
+          "cmd": {
+            "edition": "0.2",
+            "connection_id": "LAB-POC-01",
+            "authority_id": "LAB-AUTH",
+            "epoch": "LAB-EPOCH-01",
+            "sequence": 2,
+            "from_utc_ms": 1800000000000,
+            "until_utc_ms": 1800000010000,
+            "cap_w": 5999
+          },
+          "origin_valid": true
+        }
+      ]
+    },
+    {
+      "id": "L17-interval-invalid",
+      "requirements": [
+        "FCC-005",
+        "FCC-007"
+      ],
+      "steps": [
+        {
+          "t_ms": 0,
+          "expected": {
+            "mode": "ENFORCING",
+            "cap_w": 10000,
+            "armed": true,
+            "sequence_floor": 1,
+            "command": "ACCEPT",
+            "rearm": "ACCEPT"
+          },
+          "cmd": {
+            "edition": "0.2",
+            "connection_id": "LAB-POC-01",
+            "authority_id": "LAB-AUTH",
+            "epoch": "LAB-EPOCH-01",
+            "sequence": 1,
+            "from_utc_ms": 1800000000000,
+            "until_utc_ms": 1800000010000,
+            "cap_w": 10000
+          },
+          "origin_valid": true,
+          "rearm": true
+        },
+        {
+          "t_ms": 1000,
+          "expected": {
+            "mode": "ENFORCING",
+            "cap_w": 10000,
+            "armed": true,
+            "sequence_floor": 1,
+            "command": "REJECT",
+            "rearm": "NONE"
+          },
+          "cmd": {
+            "edition": "0.2",
+            "connection_id": "LAB-POC-01",
+            "authority_id": "LAB-AUTH",
+            "epoch": "LAB-EPOCH-01",
+            "sequence": 2,
+            "from_utc_ms": 1800000002000,
+            "until_utc_ms": 1800000002000,
+            "cap_w": 10000
+          },
+          "origin_valid": true
+        },
+        {
+          "t_ms": 2000,
+          "expected": {
+            "mode": "ENFORCING",
+            "cap_w": 10000,
+            "armed": true,
+            "sequence_floor": 1,
+            "command": "REJECT",
+            "rearm": "NONE"
+          },
+          "cmd": {
+            "edition": "0.2",
+            "connection_id": "LAB-POC-01",
+            "authority_id": "LAB-AUTH",
+            "epoch": "LAB-EPOCH-01",
+            "sequence": 2,
+            "from_utc_ms": 1800000000000,
+            "until_utc_ms": 1800000002000,
+            "cap_w": 10000
+          },
+          "origin_valid": true
+        },
+        {
+          "t_ms": 2100,
+          "expected": {
+            "mode": "ENFORCING",
+            "cap_w": 10000,
+            "armed": true,
+            "sequence_floor": 1,
+            "command": "REJECT",
+            "rearm": "NONE"
+          },
+          "cmd": {
+            "edition": "0.2",
+            "connection_id": "LAB-POC-01",
+            "authority_id": "LAB-AUTH",
+            "epoch": "LAB-EPOCH-01",
+            "sequence": 2,
+            "from_utc_ms": 1800000000000,
+            "until_utc_ms": 1800000060001,
+            "cap_w": 10000
+          },
+          "origin_valid": true
+        }
+      ]
+    },
+    {
+      "id": "L18-wrong-boundary-authority-epoch",
+      "requirements": [
+        "FCC-004",
+        "FCC-005"
+      ],
+      "steps": [
+        {
+          "t_ms": 0,
+          "expected": {
+            "mode": "ENFORCING",
+            "cap_w": 7000,
+            "armed": true,
+            "sequence_floor": 1,
+            "command": "ACCEPT",
+            "rearm": "ACCEPT"
+          },
+          "cmd": {
+            "edition": "0.2",
+            "connection_id": "LAB-POC-01",
+            "authority_id": "LAB-AUTH",
+            "epoch": "LAB-EPOCH-01",
+            "sequence": 1,
+            "from_utc_ms": 1800000000000,
+            "until_utc_ms": 1800000010000,
+            "cap_w": 7000
+          },
+          "origin_valid": true,
+          "rearm": true
+        },
+        {
+          "t_ms": 1000,
+          "expected": {
+            "mode": "ENFORCING",
+            "cap_w": 7000,
+            "armed": true,
+            "sequence_floor": 1,
+            "command": "REJECT",
+            "rearm": "NONE"
+          },
+          "cmd": {
+            "edition": "0.2",
+            "connection_id": "OTHER",
+            "authority_id": "LAB-AUTH",
+            "epoch": "LAB-EPOCH-01",
+            "sequence": 2,
+            "from_utc_ms": 1800000000000,
+            "until_utc_ms": 1800000010000,
+            "cap_w": 10000
+          },
+          "origin_valid": true
+        },
+        {
+          "t_ms": 1100,
+          "expected": {
+            "mode": "ENFORCING",
+            "cap_w": 7000,
+            "armed": true,
+            "sequence_floor": 1,
+            "command": "REJECT",
+            "rearm": "NONE"
+          },
+          "cmd": {
+            "edition": "0.2",
+            "connection_id": "LAB-POC-01",
+            "authority_id": "OTHER",
+            "epoch": "LAB-EPOCH-01",
+            "sequence": 2,
+            "from_utc_ms": 1800000000000,
+            "until_utc_ms": 1800000010000,
+            "cap_w": 10000
+          },
+          "origin_valid": true
+        },
+        {
+          "t_ms": 1200,
+          "expected": {
+            "mode": "ENFORCING",
+            "cap_w": 7000,
+            "armed": true,
+            "sequence_floor": 1,
+            "command": "REJECT",
+            "rearm": "NONE"
+          },
+          "cmd": {
+            "edition": "0.2",
+            "connection_id": "LAB-POC-01",
+            "authority_id": "LAB-AUTH",
+            "epoch": "OTHER",
+            "sequence": 2,
+            "from_utc_ms": 1800000000000,
+            "until_utc_ms": 1800000010000,
+            "cap_w": 10000
+          },
+          "origin_valid": true
+        }
+      ]
+    },
+    {
+      "id": "L19-malformed-command",
+      "requirements": [
+        "FCC-005",
+        "FCC-007"
+      ],
+      "steps": [
+        {
+          "t_ms": 0,
+          "expected": {
+            "mode": "ENFORCING",
+            "cap_w": 10000,
+            "armed": true,
+            "sequence_floor": 1,
+            "command": "ACCEPT",
+            "rearm": "ACCEPT"
+          },
+          "cmd": {
+            "edition": "0.2",
+            "connection_id": "LAB-POC-01",
+            "authority_id": "LAB-AUTH",
+            "epoch": "LAB-EPOCH-01",
+            "sequence": 1,
+            "from_utc_ms": 1800000000000,
+            "until_utc_ms": 1800000010000,
+            "cap_w": 10000
+          },
+          "origin_valid": true,
+          "rearm": true
+        },
+        {
+          "t_ms": 1000,
+          "expected": {
+            "mode": "ENFORCING",
+            "cap_w": 10000,
+            "armed": true,
+            "sequence_floor": 1,
+            "command": "REJECT",
+            "rearm": "NONE"
+          },
+          "cmd": {
+            "edition": "0.2",
+            "connection_id": "LAB-POC-01",
+            "authority_id": "LAB-AUTH",
+            "epoch": "LAB-EPOCH-01",
+            "sequence": 2,
+            "from_utc_ms": 1800000000000,
+            "cap_w": 10000
+          },
+          "origin_valid": true
+        },
+        {
+          "t_ms": 1100,
+          "expected": {
+            "mode": "ENFORCING",
+            "cap_w": 10000,
+            "armed": true,
+            "sequence_floor": 1,
+            "command": "REJECT",
+            "rearm": "NONE"
+          },
+          "cmd": {
+            "edition": "0.2",
+            "connection_id": "LAB-POC-01",
+            "authority_id": "LAB-AUTH",
+            "epoch": "LAB-EPOCH-01",
+            "sequence": 2,
+            "from_utc_ms": 1800000000000,
+            "until_utc_ms": 1800000010000,
+            "cap_w": 7000.5
+          },
+          "origin_valid": true
+        }
+      ]
+    },
+    {
+      "id": "L20-priority-fault-before-rearm",
+      "requirements": [
+        "FCC-008",
+        "FCC-009",
+        "FCC-011"
+      ],
+      "steps": [
+        {
+          "t_ms": 0,
+          "expected": {
+            "mode": "PROTECTIVE_REQUESTED",
+            "cap_w": 6000,
+            "armed": false,
+            "sequence_floor": 0,
+            "command": "REJECT",
+            "rearm": "REJECT"
+          },
+          "ready": {
+            "meter": false
+          },
+          "cmd": {
+            "edition": "0.2",
+            "connection_id": "LAB-POC-01",
+            "authority_id": "LAB-AUTH",
+            "epoch": "LAB-EPOCH-01",
+            "sequence": 1,
+            "from_utc_ms": 1800000000000,
+            "until_utc_ms": 1800000010000,
+            "cap_w": 10000
+          },
+          "origin_valid": true,
+          "rearm": true
+        }
+      ]
+    },
+    {
+      "id": "L21-restart-with-unknown-sequence-state",
+      "requirements": [
+        "FCC-007",
+        "FCC-009"
+      ],
+      "steps": [
+        {
+          "t_ms": 0,
+          "expected": {
+            "mode": "ENFORCING",
+            "cap_w": 10000,
+            "armed": true,
+            "sequence_floor": 1,
+            "command": "ACCEPT",
+            "rearm": "ACCEPT"
+          },
+          "cmd": {
+            "edition": "0.2",
+            "connection_id": "LAB-POC-01",
+            "authority_id": "LAB-AUTH",
+            "epoch": "LAB-EPOCH-01",
+            "sequence": 1,
+            "from_utc_ms": 1800000000000,
+            "until_utc_ms": 1800000010000,
+            "cap_w": 10000
+          },
+          "origin_valid": true,
+          "rearm": true
+        },
+        {
+          "t_ms": 1000,
+          "expected": {
+            "mode": "PROTECTIVE_REQUESTED",
+            "cap_w": 6000,
+            "armed": false,
+            "sequence_floor": 1,
+            "command": "NONE",
+            "rearm": "NONE"
+          },
+          "restart": true,
+          "ready": {
+            "commissioned": false
+          }
+        },
+        {
+          "t_ms": 1200,
+          "expected": {
+            "mode": "PROTECTIVE_REQUESTED",
+            "cap_w": 6000,
+            "armed": false,
+            "sequence_floor": 1,
+            "command": "REJECT",
+            "rearm": "NONE"
+          },
+          "cmd": {
+            "edition": "0.2",
+            "connection_id": "LAB-POC-01",
+            "authority_id": "LAB-AUTH",
+            "epoch": "LAB-EPOCH-01",
+            "sequence": 2,
+            "from_utc_ms": 1800000000000,
+            "until_utc_ms": 1800000010000,
+            "cap_w": 10000
+          },
+          "origin_valid": true
+        }
+      ]
+    },
+    {
+      "id": "L22-future-command-rearm",
+      "requirements": [
+        "FCC-006",
+        "FCC-009",
+        "FCC-010"
+      ],
+      "steps": [
+        {
+          "t_ms": 0,
+          "expected": {
+            "mode": "FALLBACK",
+            "cap_w": 6000,
+            "armed": true,
+            "sequence_floor": 1,
+            "command": "ACCEPT",
+            "rearm": "ACCEPT"
+          },
+          "cmd": {
+            "edition": "0.2",
+            "connection_id": "LAB-POC-01",
+            "authority_id": "LAB-AUTH",
+            "epoch": "LAB-EPOCH-01",
+            "sequence": 1,
+            "from_utc_ms": 1800000002000,
+            "until_utc_ms": 1800000005000,
+            "cap_w": 10000
+          },
+          "origin_valid": true,
+          "rearm": true
+        },
+        {
+          "t_ms": 2000,
+          "expected": {
+            "mode": "ENFORCING",
+            "cap_w": 10000,
+            "armed": true,
+            "sequence_floor": 1,
+            "command": "NONE",
+            "rearm": "NONE"
+          }
+        },
+        {
+          "t_ms": 5000,
+          "expected": {
+            "mode": "FALLBACK",
+            "cap_w": 6000,
+            "armed": true,
+            "sequence_floor": 1,
+            "command": "NONE",
+            "rearm": "NONE"
+          }
+        }
+      ]
+    },
+    {
+      "id": "L23-exclusive-owner-loss",
+      "requirements": [
+        "FCC-011",
+        "FCC-013"
+      ],
+      "steps": [
+        {
+          "t_ms": 0,
+          "expected": {
+            "mode": "ENFORCING",
+            "cap_w": 10000,
+            "armed": true,
+            "sequence_floor": 1,
+            "command": "ACCEPT",
+            "rearm": "ACCEPT"
+          },
+          "cmd": {
+            "edition": "0.2",
+            "connection_id": "LAB-POC-01",
+            "authority_id": "LAB-AUTH",
+            "epoch": "LAB-EPOCH-01",
+            "sequence": 1,
+            "from_utc_ms": 1800000000000,
+            "until_utc_ms": 1800000010000,
+            "cap_w": 10000
+          },
+          "origin_valid": true,
+          "rearm": true
+        },
+        {
+          "t_ms": 1000,
+          "expected": {
+            "mode": "PROTECTIVE_REQUESTED",
+            "cap_w": 6000,
+            "armed": false,
+            "sequence_floor": 1,
+            "command": "NONE",
+            "rearm": "NONE"
+          },
+          "ready": {
+            "owner": false
+          }
+        },
+        {
+          "t_ms": 2000,
+          "expected": {
+            "mode": "INHIBITED",
+            "cap_w": 6000,
+            "armed": false,
+            "sequence_floor": 1,
+            "command": "NONE",
+            "rearm": "NONE"
+          },
+          "ready": {
+            "owner": true
+          }
+        },
+        {
+          "t_ms": 2100,
+          "expected": {
+            "mode": "INHIBITED",
+            "cap_w": 6000,
+            "armed": false,
+            "sequence_floor": 2,
+            "command": "ACCEPT",
+            "rearm": "NONE"
+          },
+          "cmd": {
+            "edition": "0.2",
+            "connection_id": "LAB-POC-01",
+            "authority_id": "LAB-AUTH",
+            "epoch": "LAB-EPOCH-01",
+            "sequence": 2,
+            "from_utc_ms": 1800000000000,
+            "until_utc_ms": 1800000010000,
+            "cap_w": 10000
+          },
+          "origin_valid": true
+        },
+        {
+          "t_ms": 2200,
+          "expected": {
+            "mode": "INHIBITED",
+            "cap_w": 6000,
+            "armed": false,
+            "sequence_floor": 2,
+            "command": "NONE",
+            "rearm": "REJECT"
+          },
+          "rearm": false
+        }
+      ]
+    }
+  ],
+  "measurement": [
+    {
+      "id": "M01-negative-test",
+      "requirements": [
+        "FCC-020",
+        "FCC-022"
+      ],
+      "start_ms": 0,
+      "end_ms": 400,
+      "ceilings_w": [
+        6000,
+        6000,
+        6000,
+        6000
+      ],
+      "samples": [
+        {
+          "start_ms": 0,
+          "end_ms": 100,
+          "power_w": 5800,
+          "uncertainty_w": 100,
+          "quality": "VALID"
+        },
+        {
+          "start_ms": 100,
+          "end_ms": 200,
+          "power_w": 5950,
+          "uncertainty_w": 100,
+          "quality": "VALID"
+        },
+        {
+          "start_ms": 200,
+          "end_ms": 300,
+          "power_w": 6200,
+          "uncertainty_w": 100,
+          "quality": "VALID"
+        }
+      ],
+      "expected": {
+        "intervals": [
+          "COMPLIANT",
+          "UNVERIFIED",
+          "NON_COMPLIANT",
+          "UNVERIFIED"
+        ],
+        "electrical_status": "NON_COMPLIANT",
+        "malformed": false
+      }
+    },
+    {
+      "id": "M02-missing",
+      "requirements": [
+        "FCC-020",
+        "FCC-022"
+      ],
+      "start_ms": 0,
+      "end_ms": 200,
+      "ceilings_w": [
+        6000,
+        6000
+      ],
+      "samples": [
+        {
+          "start_ms": 0,
+          "end_ms": 100,
+          "power_w": 5800,
+          "uncertainty_w": 100,
+          "quality": "VALID"
+        }
+      ],
+      "expected": {
+        "intervals": [
+          "COMPLIANT",
+          "UNVERIFIED"
+        ],
+        "electrical_status": "UNVERIFIED",
+        "malformed": false
+      }
+    },
+    {
+      "id": "M03-boundary",
+      "requirements": [
+        "FCC-020",
+        "FCC-022"
+      ],
+      "start_ms": 0,
+      "end_ms": 300,
+      "ceilings_w": [
+        6000,
+        6000,
+        6000
+      ],
+      "samples": [
+        {
+          "start_ms": 0,
+          "end_ms": 100,
+          "power_w": 5900,
+          "uncertainty_w": 100,
+          "quality": "VALID"
+        },
+        {
+          "start_ms": 100,
+          "end_ms": 200,
+          "power_w": 6100,
+          "uncertainty_w": 100,
+          "quality": "VALID"
+        },
+        {
+          "start_ms": 200,
+          "end_ms": 300,
+          "power_w": 6101,
+          "uncertainty_w": 100,
+          "quality": "VALID"
+        }
+      ],
+      "expected": {
+        "intervals": [
+          "COMPLIANT",
+          "UNVERIFIED",
+          "NON_COMPLIANT"
+        ],
+        "electrical_status": "NON_COMPLIANT",
+        "malformed": false
+      }
+    },
+    {
+      "id": "M04-all-compliant",
+      "requirements": [
+        "FCC-020",
+        "FCC-022"
+      ],
+      "start_ms": 0,
+      "end_ms": 200,
+      "ceilings_w": [
+        6000,
+        6000
+      ],
+      "samples": [
+        {
+          "start_ms": 0,
+          "end_ms": 100,
+          "power_w": 5900,
+          "uncertainty_w": 100,
+          "quality": "VALID"
+        },
+        {
+          "start_ms": 100,
+          "end_ms": 200,
+          "power_w": 5800,
+          "uncertainty_w": 100,
+          "quality": "VALID"
+        }
+      ],
+      "expected": {
+        "intervals": [
+          "COMPLIANT",
+          "COMPLIANT"
+        ],
+        "electrical_status": "COMPLIANT",
+        "malformed": false
+      }
+    },
+    {
+      "id": "M05-uncertainty-quality",
+      "requirements": [
+        "FCC-020",
+        "FCC-022"
+      ],
+      "start_ms": 0,
+      "end_ms": 200,
+      "ceilings_w": [
+        6000,
+        6000
+      ],
+      "samples": [
+        {
+          "start_ms": 0,
+          "end_ms": 100,
+          "power_w": 5800,
+          "uncertainty_w": 101,
+          "quality": "VALID"
+        },
+        {
+          "start_ms": 100,
+          "end_ms": 200,
+          "power_w": 5800,
+          "uncertainty_w": 100,
+          "quality": "INVALID"
+        }
+      ],
+      "expected": {
+        "intervals": [
+          "UNVERIFIED",
+          "UNVERIFIED"
+        ],
+        "electrical_status": "UNVERIFIED",
+        "malformed": false
+      }
+    },
+    {
+      "id": "M06-duplicate",
+      "requirements": [
+        "FCC-020",
+        "FCC-022"
+      ],
+      "start_ms": 0,
+      "end_ms": 200,
+      "ceilings_w": [
+        6000,
+        6000
+      ],
+      "samples": [
+        {
+          "start_ms": 0,
+          "end_ms": 100,
+          "power_w": 5800,
+          "uncertainty_w": 100,
+          "quality": "VALID"
+        },
+        {
+          "start_ms": 0,
+          "end_ms": 100,
+          "power_w": 5800,
+          "uncertainty_w": 100,
+          "quality": "VALID"
+        },
+        {
+          "start_ms": 100,
+          "end_ms": 200,
+          "power_w": 5800,
+          "uncertainty_w": 100,
+          "quality": "VALID"
+        }
+      ],
+      "expected": {
+        "intervals": [
+          "UNVERIFIED",
+          "COMPLIANT"
+        ],
+        "electrical_status": "UNVERIFIED",
+        "malformed": true
+      }
+    },
+    {
+      "id": "M07-transition-ceiling",
+      "requirements": [
+        "FCC-020",
+        "FCC-022"
+      ],
+      "start_ms": 0,
+      "end_ms": 300,
+      "ceilings_w": [
+        10000,
+        6000,
+        6000
+      ],
+      "samples": [
+        {
+          "start_ms": 0,
+          "end_ms": 100,
+          "power_w": 9000,
+          "uncertainty_w": 100,
+          "quality": "VALID"
+        },
+        {
+          "start_ms": 100,
+          "end_ms": 200,
+          "power_w": 9000,
+          "uncertainty_w": 100,
+          "quality": "VALID"
+        },
+        {
+          "start_ms": 200,
+          "end_ms": 300,
+          "power_w": 5800,
+          "uncertainty_w": 100,
+          "quality": "VALID"
+        }
+      ],
+      "expected": {
+        "intervals": [
+          "COMPLIANT",
+          "NON_COMPLIANT",
+          "COMPLIANT"
+        ],
+        "electrical_status": "NON_COMPLIANT",
+        "malformed": false
+      }
+    },
+    {
+      "id": "M08-unaligned",
+      "requirements": [
+        "FCC-020",
+        "FCC-022"
+      ],
+      "start_ms": 0,
+      "end_ms": 200,
+      "ceilings_w": [
+        6000,
+        6000
+      ],
+      "samples": [
+        {
+          "start_ms": 0,
+          "end_ms": 100,
+          "power_w": 5800,
+          "uncertainty_w": 100,
+          "quality": "VALID"
+        },
+        {
+          "start_ms": 50,
+          "end_ms": 150,
+          "power_w": 5800,
+          "uncertainty_w": 100,
+          "quality": "VALID"
+        }
+      ],
+      "expected": {
+        "intervals": [
+          "COMPLIANT",
+          "UNVERIFIED"
+        ],
+        "electrical_status": "UNVERIFIED",
+        "malformed": true
+      }
+    }
+  ],
+  "timeline": [
+    {
+      "id": "C01-deadline",
+      "requirements": [
+        "FCC-015",
+        "FCC-020"
+      ],
+      "start_ms": 0,
+      "end_ms": 1300,
+      "initial_w": 10000,
+      "changes": [
+        {
+          "t_ms": 0,
+          "limit_w": 6000
+        }
+      ],
+      "expected": [
+        10000,
+        10000,
+        10000,
+        10000,
+        10000,
+        10000,
+        10000,
+        10000,
+        10000,
+        10000,
+        6000,
+        6000,
+        6000
+      ]
+    },
+    {
+      "id": "C02-overlapping-reductions",
+      "requirements": [
+        "FCC-015",
+        "FCC-020"
+      ],
+      "start_ms": 0,
+      "end_ms": 1700,
+      "initial_w": 10000,
+      "changes": [
+        {
+          "t_ms": 0,
+          "limit_w": 8000
+        },
+        {
+          "t_ms": 500,
+          "limit_w": 6000
+        }
+      ],
+      "expected": [
+        10000,
+        10000,
+        10000,
+        10000,
+        10000,
+        8000,
+        8000,
+        8000,
+        8000,
+        8000,
+        8000,
+        8000,
+        8000,
+        8000,
+        8000,
+        6000,
+        6000
+      ]
+    },
+    {
+      "id": "C03-valid-increase",
+      "requirements": [
+        "FCC-015",
+        "FCC-020"
+      ],
+      "start_ms": 0,
+      "end_ms": 1000,
+      "initial_w": 10000,
+      "changes": [
+        {
+          "t_ms": 0,
+          "limit_w": 6000
+        },
+        {
+          "t_ms": 400,
+          "limit_w": 9000
+        }
+      ],
+      "expected": [
+        10000,
+        10000,
+        10000,
+        10000,
+        9000,
+        9000,
+        9000,
+        9000,
+        9000,
+        9000
+      ]
+    },
+    {
+      "id": "C04-no-transition",
+      "requirements": [
+        "FCC-015",
+        "FCC-020"
+      ],
+      "start_ms": 0,
+      "end_ms": 400,
+      "initial_w": 10000,
+      "changes": [
+        {
+          "t_ms": 0,
+          "limit_w": 6000
+        }
+      ],
+      "expected": [
+        6000,
+        6000,
+        6000,
+        6000
+      ],
+      "profile_file": "profiles/LAB-S1-01-C04.json"
+    },
+    {
+      "id": "C05-transition-ceiling",
+      "requirements": [
+        "FCC-015",
+        "FCC-020"
+      ],
+      "start_ms": 0,
+      "end_ms": 1200,
+      "initial_w": 10000,
+      "changes": [
+        {
+          "t_ms": 0,
+          "limit_w": 6000
+        }
+      ],
+      "expected": [
+        8500,
+        8500,
+        8500,
+        8500,
+        8500,
+        8500,
+        8500,
+        8500,
+        8500,
+        8500,
+        6000,
+        6000
+      ],
+      "profile_file": "profiles/LAB-S1-01-C05.json"
+    }
+  ]
+}

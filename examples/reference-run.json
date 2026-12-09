@@ -1,0 +1,1688 @@
+[
+  {
+    "result": {
+      "edition": "0.2",
+      "trial_id": "synthetic-reference-0.2",
+      "test_id": "L01-start-and-rearm",
+      "implementation_id": "offline-reference-model-0.2",
+      "profile_sha256": "8486552fa25ecd4afa28bfdb244c3609f52b809e8f5310f9e20bafac3609ed5b",
+      "level": "L1",
+      "evidence_type": "SIMULATED",
+      "test_verdict": "PASS",
+      "electrical_status": "NOT_APPLICABLE",
+      "capability": "UNVERIFIED",
+      "mode": "ENFORCING",
+      "evidence_quality": "SUFFICIENT",
+      "evidence_refs": [
+        "tests/vectors.json#L01-start-and-rearm",
+        "profiles/LAB-S1-01.json"
+      ],
+      "notes": "Offline synthetic fixture comparison; no physical result."
+    },
+    "outcomes": [
+      {
+        "mode": "INHIBITED",
+        "cap_w": 6000,
+        "armed": false,
+        "sequence_floor": 0,
+        "command": "NONE",
+        "rearm": "NONE"
+      },
+      {
+        "mode": "INHIBITED",
+        "cap_w": 6000,
+        "armed": false,
+        "sequence_floor": 0,
+        "command": "NONE",
+        "rearm": "REJECT"
+      },
+      {
+        "mode": "INHIBITED",
+        "cap_w": 6000,
+        "armed": false,
+        "sequence_floor": 1,
+        "command": "ACCEPT",
+        "rearm": "NONE"
+      },
+      {
+        "mode": "ENFORCING",
+        "cap_w": 10000,
+        "armed": true,
+        "sequence_floor": 1,
+        "command": "NONE",
+        "rearm": "ACCEPT"
+      }
+    ],
+    "errors": []
+  },
+  {
+    "result": {
+      "edition": "0.2",
+      "trial_id": "synthetic-reference-0.2",
+      "test_id": "L02-lower-cap",
+      "implementation_id": "offline-reference-model-0.2",
+      "profile_sha256": "8486552fa25ecd4afa28bfdb244c3609f52b809e8f5310f9e20bafac3609ed5b",
+      "level": "L1",
+      "evidence_type": "SIMULATED",
+      "test_verdict": "PASS",
+      "electrical_status": "NOT_APPLICABLE",
+      "capability": "UNVERIFIED",
+      "mode": "ENFORCING",
+      "evidence_quality": "SUFFICIENT",
+      "evidence_refs": [
+        "tests/vectors.json#L02-lower-cap",
+        "profiles/LAB-S1-01.json"
+      ],
+      "notes": "Offline synthetic fixture comparison; no physical result."
+    },
+    "outcomes": [
+      {
+        "mode": "ENFORCING",
+        "cap_w": 10000,
+        "armed": true,
+        "sequence_floor": 1,
+        "command": "ACCEPT",
+        "rearm": "ACCEPT"
+      },
+      {
+        "mode": "ENFORCING",
+        "cap_w": 6500,
+        "armed": true,
+        "sequence_floor": 2,
+        "command": "ACCEPT",
+        "rearm": "NONE"
+      }
+    ],
+    "errors": []
+  },
+  {
+    "result": {
+      "edition": "0.2",
+      "trial_id": "synthetic-reference-0.2",
+      "test_id": "L03-expiry-boundary",
+      "implementation_id": "offline-reference-model-0.2",
+      "profile_sha256": "8486552fa25ecd4afa28bfdb244c3609f52b809e8f5310f9e20bafac3609ed5b",
+      "level": "L1",
+      "evidence_type": "SIMULATED",
+      "test_verdict": "PASS",
+      "electrical_status": "NOT_APPLICABLE",
+      "capability": "UNVERIFIED",
+      "mode": "ENFORCING",
+      "evidence_quality": "SUFFICIENT",
+      "evidence_refs": [
+        "tests/vectors.json#L03-expiry-boundary",
+        "profiles/LAB-S1-01.json"
+      ],
+      "notes": "Offline synthetic fixture comparison; no physical result."
+    },
+    "outcomes": [
+      {
+        "mode": "ENFORCING",
+        "cap_w": 10000,
+        "armed": true,
+        "sequence_floor": 1,
+        "command": "ACCEPT",
+        "rearm": "ACCEPT"
+      },
+      {
+        "mode": "ENFORCING",
+        "cap_w": 10000,
+        "armed": true,
+        "sequence_floor": 1,
+        "command": "NONE",
+        "rearm": "NONE"
+      },
+      {
+        "mode": "FALLBACK",
+        "cap_w": 6000,
+        "armed": true,
+        "sequence_floor": 1,
+        "command": "NONE",
+        "rearm": "NONE"
+      },
+      {
+        "mode": "ENFORCING",
+        "cap_w": 9000,
+        "armed": true,
+        "sequence_floor": 2,
+        "command": "ACCEPT",
+        "rearm": "NONE"
+      }
+    ],
+    "errors": []
+  },
+  {
+    "result": {
+      "edition": "0.2",
+      "trial_id": "synthetic-reference-0.2",
+      "test_id": "L04-future-replacement",
+      "implementation_id": "offline-reference-model-0.2",
+      "profile_sha256": "8486552fa25ecd4afa28bfdb244c3609f52b809e8f5310f9e20bafac3609ed5b",
+      "level": "L1",
+      "evidence_type": "SIMULATED",
+      "test_verdict": "PASS",
+      "electrical_status": "NOT_APPLICABLE",
+      "capability": "UNVERIFIED",
+      "mode": "FALLBACK",
+      "evidence_quality": "SUFFICIENT",
+      "evidence_refs": [
+        "tests/vectors.json#L04-future-replacement",
+        "profiles/LAB-S1-01.json"
+      ],
+      "notes": "Offline synthetic fixture comparison; no physical result."
+    },
+    "outcomes": [
+      {
+        "mode": "ENFORCING",
+        "cap_w": 10000,
+        "armed": true,
+        "sequence_floor": 1,
+        "command": "ACCEPT",
+        "rearm": "ACCEPT"
+      },
+      {
+        "mode": "FALLBACK",
+        "cap_w": 6000,
+        "armed": true,
+        "sequence_floor": 2,
+        "command": "ACCEPT",
+        "rearm": "NONE"
+      },
+      {
+        "mode": "FALLBACK",
+        "cap_w": 6000,
+        "armed": true,
+        "sequence_floor": 2,
+        "command": "NONE",
+        "rearm": "NONE"
+      },
+      {
+        "mode": "ENFORCING",
+        "cap_w": 10000,
+        "armed": true,
+        "sequence_floor": 2,
+        "command": "NONE",
+        "rearm": "NONE"
+      },
+      {
+        "mode": "FALLBACK",
+        "cap_w": 6000,
+        "armed": true,
+        "sequence_floor": 2,
+        "command": "NONE",
+        "rearm": "NONE"
+      }
+    ],
+    "errors": []
+  },
+  {
+    "result": {
+      "edition": "0.2",
+      "trial_id": "synthetic-reference-0.2",
+      "test_id": "L05-link-fault-recovery",
+      "implementation_id": "offline-reference-model-0.2",
+      "profile_sha256": "8486552fa25ecd4afa28bfdb244c3609f52b809e8f5310f9e20bafac3609ed5b",
+      "level": "L1",
+      "evidence_type": "SIMULATED",
+      "test_verdict": "PASS",
+      "electrical_status": "NOT_APPLICABLE",
+      "capability": "UNVERIFIED",
+      "mode": "ENFORCING",
+      "evidence_quality": "SUFFICIENT",
+      "evidence_refs": [
+        "tests/vectors.json#L05-link-fault-recovery",
+        "profiles/LAB-S1-01.json"
+      ],
+      "notes": "Offline synthetic fixture comparison; no physical result."
+    },
+    "outcomes": [
+      {
+        "mode": "ENFORCING",
+        "cap_w": 10000,
+        "armed": true,
+        "sequence_floor": 1,
+        "command": "ACCEPT",
+        "rearm": "ACCEPT"
+      },
+      {
+        "mode": "FALLBACK",
+        "cap_w": 6000,
+        "armed": false,
+        "sequence_floor": 1,
+        "command": "NONE",
+        "rearm": "NONE"
+      },
+      {
+        "mode": "FALLBACK",
+        "cap_w": 6000,
+        "armed": false,
+        "sequence_floor": 1,
+        "command": "REJECT",
+        "rearm": "NONE"
+      },
+      {
+        "mode": "INHIBITED",
+        "cap_w": 6000,
+        "armed": false,
+        "sequence_floor": 1,
+        "command": "NONE",
+        "rearm": "NONE"
+      },
+      {
+        "mode": "INHIBITED",
+        "cap_w": 6000,
+        "armed": false,
+        "sequence_floor": 1,
+        "command": "NONE",
+        "rearm": "REJECT"
+      },
+      {
+        "mode": "INHIBITED",
+        "cap_w": 6000,
+        "armed": false,
+        "sequence_floor": 2,
+        "command": "ACCEPT",
+        "rearm": "NONE"
+      },
+      {
+        "mode": "ENFORCING",
+        "cap_w": 10000,
+        "armed": true,
+        "sequence_floor": 2,
+        "command": "NONE",
+        "rearm": "ACCEPT"
+      }
+    ],
+    "errors": []
+  },
+  {
+    "result": {
+      "edition": "0.2",
+      "trial_id": "synthetic-reference-0.2",
+      "test_id": "L06-invalid-clock",
+      "implementation_id": "offline-reference-model-0.2",
+      "profile_sha256": "8486552fa25ecd4afa28bfdb244c3609f52b809e8f5310f9e20bafac3609ed5b",
+      "level": "L1",
+      "evidence_type": "SIMULATED",
+      "test_verdict": "PASS",
+      "electrical_status": "NOT_APPLICABLE",
+      "capability": "UNVERIFIED",
+      "mode": "INHIBITED",
+      "evidence_quality": "SUFFICIENT",
+      "evidence_refs": [
+        "tests/vectors.json#L06-invalid-clock",
+        "profiles/LAB-S1-01.json"
+      ],
+      "notes": "Offline synthetic fixture comparison; no physical result."
+    },
+    "outcomes": [
+      {
+        "mode": "ENFORCING",
+        "cap_w": 10000,
+        "armed": true,
+        "sequence_floor": 1,
+        "command": "ACCEPT",
+        "rearm": "ACCEPT"
+      },
+      {
+        "mode": "FALLBACK",
+        "cap_w": 6000,
+        "armed": false,
+        "sequence_floor": 1,
+        "command": "NONE",
+        "rearm": "NONE"
+      },
+      {
+        "mode": "INHIBITED",
+        "cap_w": 6000,
+        "armed": false,
+        "sequence_floor": 1,
+        "command": "NONE",
+        "rearm": "NONE"
+      },
+      {
+        "mode": "INHIBITED",
+        "cap_w": 6000,
+        "armed": false,
+        "sequence_floor": 1,
+        "command": "NONE",
+        "rearm": "REJECT"
+      }
+    ],
+    "errors": []
+  },
+  {
+    "result": {
+      "edition": "0.2",
+      "trial_id": "synthetic-reference-0.2",
+      "test_id": "L07-meter-unavailable",
+      "implementation_id": "offline-reference-model-0.2",
+      "profile_sha256": "8486552fa25ecd4afa28bfdb244c3609f52b809e8f5310f9e20bafac3609ed5b",
+      "level": "L1",
+      "evidence_type": "SIMULATED",
+      "test_verdict": "PASS",
+      "electrical_status": "NOT_APPLICABLE",
+      "capability": "UNVERIFIED",
+      "mode": "INHIBITED",
+      "evidence_quality": "SUFFICIENT",
+      "evidence_refs": [
+        "tests/vectors.json#L07-meter-unavailable",
+        "profiles/LAB-S1-01.json"
+      ],
+      "notes": "Offline synthetic fixture comparison; no physical result."
+    },
+    "outcomes": [
+      {
+        "mode": "ENFORCING",
+        "cap_w": 10000,
+        "armed": true,
+        "sequence_floor": 1,
+        "command": "ACCEPT",
+        "rearm": "ACCEPT"
+      },
+      {
+        "mode": "PROTECTIVE_REQUESTED",
+        "cap_w": 6000,
+        "armed": false,
+        "sequence_floor": 1,
+        "command": "NONE",
+        "rearm": "NONE"
+      },
+      {
+        "mode": "PROTECTIVE_REQUESTED",
+        "cap_w": 6000,
+        "armed": false,
+        "sequence_floor": 1,
+        "command": "REJECT",
+        "rearm": "REJECT"
+      },
+      {
+        "mode": "INHIBITED",
+        "cap_w": 6000,
+        "armed": false,
+        "sequence_floor": 1,
+        "command": "NONE",
+        "rearm": "NONE"
+      }
+    ],
+    "errors": []
+  },
+  {
+    "result": {
+      "edition": "0.2",
+      "trial_id": "synthetic-reference-0.2",
+      "test_id": "L08-actuator-unavailable",
+      "implementation_id": "offline-reference-model-0.2",
+      "profile_sha256": "8486552fa25ecd4afa28bfdb244c3609f52b809e8f5310f9e20bafac3609ed5b",
+      "level": "L1",
+      "evidence_type": "SIMULATED",
+      "test_verdict": "PASS",
+      "electrical_status": "NOT_APPLICABLE",
+      "capability": "UNVERIFIED",
+      "mode": "INHIBITED",
+      "evidence_quality": "SUFFICIENT",
+      "evidence_refs": [
+        "tests/vectors.json#L08-actuator-unavailable",
+        "profiles/LAB-S1-01.json"
+      ],
+      "notes": "Offline synthetic fixture comparison; no physical result."
+    },
+    "outcomes": [
+      {
+        "mode": "ENFORCING",
+        "cap_w": 10000,
+        "armed": true,
+        "sequence_floor": 1,
+        "command": "ACCEPT",
+        "rearm": "ACCEPT"
+      },
+      {
+        "mode": "PROTECTIVE_REQUESTED",
+        "cap_w": 6000,
+        "armed": false,
+        "sequence_floor": 1,
+        "command": "NONE",
+        "rearm": "NONE"
+      },
+      {
+        "mode": "PROTECTIVE_REQUESTED",
+        "cap_w": 6000,
+        "armed": false,
+        "sequence_floor": 1,
+        "command": "REJECT",
+        "rearm": "REJECT"
+      },
+      {
+        "mode": "INHIBITED",
+        "cap_w": 6000,
+        "armed": false,
+        "sequence_floor": 1,
+        "command": "NONE",
+        "rearm": "NONE"
+      }
+    ],
+    "errors": []
+  },
+  {
+    "result": {
+      "edition": "0.2",
+      "trial_id": "synthetic-reference-0.2",
+      "test_id": "L09-guard-unavailable",
+      "implementation_id": "offline-reference-model-0.2",
+      "profile_sha256": "8486552fa25ecd4afa28bfdb244c3609f52b809e8f5310f9e20bafac3609ed5b",
+      "level": "L1",
+      "evidence_type": "SIMULATED",
+      "test_verdict": "PASS",
+      "electrical_status": "NOT_APPLICABLE",
+      "capability": "UNVERIFIED",
+      "mode": "INHIBITED",
+      "evidence_quality": "SUFFICIENT",
+      "evidence_refs": [
+        "tests/vectors.json#L09-guard-unavailable",
+        "profiles/LAB-S1-01.json"
+      ],
+      "notes": "Offline synthetic fixture comparison; no physical result."
+    },
+    "outcomes": [
+      {
+        "mode": "ENFORCING",
+        "cap_w": 10000,
+        "armed": true,
+        "sequence_floor": 1,
+        "command": "ACCEPT",
+        "rearm": "ACCEPT"
+      },
+      {
+        "mode": "PROTECTIVE_REQUESTED",
+        "cap_w": 6000,
+        "armed": false,
+        "sequence_floor": 1,
+        "command": "NONE",
+        "rearm": "NONE"
+      },
+      {
+        "mode": "PROTECTIVE_REQUESTED",
+        "cap_w": 6000,
+        "armed": false,
+        "sequence_floor": 1,
+        "command": "REJECT",
+        "rearm": "REJECT"
+      },
+      {
+        "mode": "INHIBITED",
+        "cap_w": 6000,
+        "armed": false,
+        "sequence_floor": 1,
+        "command": "NONE",
+        "rearm": "NONE"
+      }
+    ],
+    "errors": []
+  },
+  {
+    "result": {
+      "edition": "0.2",
+      "trial_id": "synthetic-reference-0.2",
+      "test_id": "L10-owner-unavailable",
+      "implementation_id": "offline-reference-model-0.2",
+      "profile_sha256": "8486552fa25ecd4afa28bfdb244c3609f52b809e8f5310f9e20bafac3609ed5b",
+      "level": "L1",
+      "evidence_type": "SIMULATED",
+      "test_verdict": "PASS",
+      "electrical_status": "NOT_APPLICABLE",
+      "capability": "UNVERIFIED",
+      "mode": "INHIBITED",
+      "evidence_quality": "SUFFICIENT",
+      "evidence_refs": [
+        "tests/vectors.json#L10-owner-unavailable",
+        "profiles/LAB-S1-01.json"
+      ],
+      "notes": "Offline synthetic fixture comparison; no physical result."
+    },
+    "outcomes": [
+      {
+        "mode": "ENFORCING",
+        "cap_w": 10000,
+        "armed": true,
+        "sequence_floor": 1,
+        "command": "ACCEPT",
+        "rearm": "ACCEPT"
+      },
+      {
+        "mode": "PROTECTIVE_REQUESTED",
+        "cap_w": 6000,
+        "armed": false,
+        "sequence_floor": 1,
+        "command": "NONE",
+        "rearm": "NONE"
+      },
+      {
+        "mode": "PROTECTIVE_REQUESTED",
+        "cap_w": 6000,
+        "armed": false,
+        "sequence_floor": 1,
+        "command": "REJECT",
+        "rearm": "REJECT"
+      },
+      {
+        "mode": "INHIBITED",
+        "cap_w": 6000,
+        "armed": false,
+        "sequence_floor": 1,
+        "command": "NONE",
+        "rearm": "NONE"
+      }
+    ],
+    "errors": []
+  },
+  {
+    "result": {
+      "edition": "0.2",
+      "trial_id": "synthetic-reference-0.2",
+      "test_id": "L11-fallback_ready-unavailable",
+      "implementation_id": "offline-reference-model-0.2",
+      "profile_sha256": "8486552fa25ecd4afa28bfdb244c3609f52b809e8f5310f9e20bafac3609ed5b",
+      "level": "L1",
+      "evidence_type": "SIMULATED",
+      "test_verdict": "PASS",
+      "electrical_status": "NOT_APPLICABLE",
+      "capability": "UNVERIFIED",
+      "mode": "INHIBITED",
+      "evidence_quality": "SUFFICIENT",
+      "evidence_refs": [
+        "tests/vectors.json#L11-fallback_ready-unavailable",
+        "profiles/LAB-S1-01.json"
+      ],
+      "notes": "Offline synthetic fixture comparison; no physical result."
+    },
+    "outcomes": [
+      {
+        "mode": "ENFORCING",
+        "cap_w": 10000,
+        "armed": true,
+        "sequence_floor": 1,
+        "command": "ACCEPT",
+        "rearm": "ACCEPT"
+      },
+      {
+        "mode": "PROTECTIVE_REQUESTED",
+        "cap_w": 6000,
+        "armed": false,
+        "sequence_floor": 1,
+        "command": "NONE",
+        "rearm": "NONE"
+      },
+      {
+        "mode": "PROTECTIVE_REQUESTED",
+        "cap_w": 6000,
+        "armed": false,
+        "sequence_floor": 1,
+        "command": "REJECT",
+        "rearm": "REJECT"
+      },
+      {
+        "mode": "INHIBITED",
+        "cap_w": 6000,
+        "armed": false,
+        "sequence_floor": 1,
+        "command": "NONE",
+        "rearm": "NONE"
+      }
+    ],
+    "errors": []
+  },
+  {
+    "result": {
+      "edition": "0.2",
+      "trial_id": "synthetic-reference-0.2",
+      "test_id": "L12-commissioned-unavailable",
+      "implementation_id": "offline-reference-model-0.2",
+      "profile_sha256": "8486552fa25ecd4afa28bfdb244c3609f52b809e8f5310f9e20bafac3609ed5b",
+      "level": "L1",
+      "evidence_type": "SIMULATED",
+      "test_verdict": "PASS",
+      "electrical_status": "NOT_APPLICABLE",
+      "capability": "UNVERIFIED",
+      "mode": "INHIBITED",
+      "evidence_quality": "SUFFICIENT",
+      "evidence_refs": [
+        "tests/vectors.json#L12-commissioned-unavailable",
+        "profiles/LAB-S1-01.json"
+      ],
+      "notes": "Offline synthetic fixture comparison; no physical result."
+    },
+    "outcomes": [
+      {
+        "mode": "ENFORCING",
+        "cap_w": 10000,
+        "armed": true,
+        "sequence_floor": 1,
+        "command": "ACCEPT",
+        "rearm": "ACCEPT"
+      },
+      {
+        "mode": "PROTECTIVE_REQUESTED",
+        "cap_w": 6000,
+        "armed": false,
+        "sequence_floor": 1,
+        "command": "NONE",
+        "rearm": "NONE"
+      },
+      {
+        "mode": "PROTECTIVE_REQUESTED",
+        "cap_w": 6000,
+        "armed": false,
+        "sequence_floor": 1,
+        "command": "REJECT",
+        "rearm": "REJECT"
+      },
+      {
+        "mode": "INHIBITED",
+        "cap_w": 6000,
+        "armed": false,
+        "sequence_floor": 1,
+        "command": "NONE",
+        "rearm": "NONE"
+      }
+    ],
+    "errors": []
+  },
+  {
+    "result": {
+      "edition": "0.2",
+      "trial_id": "synthetic-reference-0.2",
+      "test_id": "L13-restart-floor",
+      "implementation_id": "offline-reference-model-0.2",
+      "profile_sha256": "8486552fa25ecd4afa28bfdb244c3609f52b809e8f5310f9e20bafac3609ed5b",
+      "level": "L1",
+      "evidence_type": "SIMULATED",
+      "test_verdict": "PASS",
+      "electrical_status": "NOT_APPLICABLE",
+      "capability": "UNVERIFIED",
+      "mode": "ENFORCING",
+      "evidence_quality": "SUFFICIENT",
+      "evidence_refs": [
+        "tests/vectors.json#L13-restart-floor",
+        "profiles/LAB-S1-01.json"
+      ],
+      "notes": "Offline synthetic fixture comparison; no physical result."
+    },
+    "outcomes": [
+      {
+        "mode": "ENFORCING",
+        "cap_w": 10000,
+        "armed": true,
+        "sequence_floor": 10,
+        "command": "ACCEPT",
+        "rearm": "ACCEPT"
+      },
+      {
+        "mode": "INHIBITED",
+        "cap_w": 6000,
+        "armed": false,
+        "sequence_floor": 10,
+        "command": "NONE",
+        "rearm": "NONE"
+      },
+      {
+        "mode": "INHIBITED",
+        "cap_w": 6000,
+        "armed": false,
+        "sequence_floor": 10,
+        "command": "REJECT",
+        "rearm": "NONE"
+      },
+      {
+        "mode": "INHIBITED",
+        "cap_w": 6000,
+        "armed": false,
+        "sequence_floor": 11,
+        "command": "ACCEPT",
+        "rearm": "NONE"
+      },
+      {
+        "mode": "ENFORCING",
+        "cap_w": 10000,
+        "armed": true,
+        "sequence_floor": 11,
+        "command": "NONE",
+        "rearm": "ACCEPT"
+      }
+    ],
+    "errors": []
+  },
+  {
+    "result": {
+      "edition": "0.2",
+      "trial_id": "synthetic-reference-0.2",
+      "test_id": "L14-duplicate-and-lower-sequence",
+      "implementation_id": "offline-reference-model-0.2",
+      "profile_sha256": "8486552fa25ecd4afa28bfdb244c3609f52b809e8f5310f9e20bafac3609ed5b",
+      "level": "L1",
+      "evidence_type": "SIMULATED",
+      "test_verdict": "PASS",
+      "electrical_status": "NOT_APPLICABLE",
+      "capability": "UNVERIFIED",
+      "mode": "ENFORCING",
+      "evidence_quality": "SUFFICIENT",
+      "evidence_refs": [
+        "tests/vectors.json#L14-duplicate-and-lower-sequence",
+        "profiles/LAB-S1-01.json"
+      ],
+      "notes": "Offline synthetic fixture comparison; no physical result."
+    },
+    "outcomes": [
+      {
+        "mode": "ENFORCING",
+        "cap_w": 10000,
+        "armed": true,
+        "sequence_floor": 5,
+        "command": "ACCEPT",
+        "rearm": "ACCEPT"
+      },
+      {
+        "mode": "ENFORCING",
+        "cap_w": 10000,
+        "armed": true,
+        "sequence_floor": 5,
+        "command": "REJECT",
+        "rearm": "NONE"
+      },
+      {
+        "mode": "ENFORCING",
+        "cap_w": 10000,
+        "armed": true,
+        "sequence_floor": 5,
+        "command": "REJECT",
+        "rearm": "NONE"
+      }
+    ],
+    "errors": []
+  },
+  {
+    "result": {
+      "edition": "0.2",
+      "trial_id": "synthetic-reference-0.2",
+      "test_id": "L15-origin-unvalidated",
+      "implementation_id": "offline-reference-model-0.2",
+      "profile_sha256": "8486552fa25ecd4afa28bfdb244c3609f52b809e8f5310f9e20bafac3609ed5b",
+      "level": "L1",
+      "evidence_type": "SIMULATED",
+      "test_verdict": "PASS",
+      "electrical_status": "NOT_APPLICABLE",
+      "capability": "UNVERIFIED",
+      "mode": "ENFORCING",
+      "evidence_quality": "SUFFICIENT",
+      "evidence_refs": [
+        "tests/vectors.json#L15-origin-unvalidated",
+        "profiles/LAB-S1-01.json"
+      ],
+      "notes": "Offline synthetic fixture comparison; no physical result."
+    },
+    "outcomes": [
+      {
+        "mode": "ENFORCING",
+        "cap_w": 7000,
+        "armed": true,
+        "sequence_floor": 1,
+        "command": "ACCEPT",
+        "rearm": "ACCEPT"
+      },
+      {
+        "mode": "ENFORCING",
+        "cap_w": 7000,
+        "armed": true,
+        "sequence_floor": 1,
+        "command": "REJECT",
+        "rearm": "NONE"
+      }
+    ],
+    "errors": []
+  },
+  {
+    "result": {
+      "edition": "0.2",
+      "trial_id": "synthetic-reference-0.2",
+      "test_id": "L16-outside-cap-range",
+      "implementation_id": "offline-reference-model-0.2",
+      "profile_sha256": "8486552fa25ecd4afa28bfdb244c3609f52b809e8f5310f9e20bafac3609ed5b",
+      "level": "L1",
+      "evidence_type": "SIMULATED",
+      "test_verdict": "PASS",
+      "electrical_status": "NOT_APPLICABLE",
+      "capability": "UNVERIFIED",
+      "mode": "ENFORCING",
+      "evidence_quality": "SUFFICIENT",
+      "evidence_refs": [
+        "tests/vectors.json#L16-outside-cap-range",
+        "profiles/LAB-S1-01.json"
+      ],
+      "notes": "Offline synthetic fixture comparison; no physical result."
+    },
+    "outcomes": [
+      {
+        "mode": "ENFORCING",
+        "cap_w": 7000,
+        "armed": true,
+        "sequence_floor": 1,
+        "command": "ACCEPT",
+        "rearm": "ACCEPT"
+      },
+      {
+        "mode": "ENFORCING",
+        "cap_w": 7000,
+        "armed": true,
+        "sequence_floor": 1,
+        "command": "REJECT",
+        "rearm": "NONE"
+      },
+      {
+        "mode": "ENFORCING",
+        "cap_w": 7000,
+        "armed": true,
+        "sequence_floor": 1,
+        "command": "REJECT",
+        "rearm": "NONE"
+      }
+    ],
+    "errors": []
+  },
+  {
+    "result": {
+      "edition": "0.2",
+      "trial_id": "synthetic-reference-0.2",
+      "test_id": "L17-interval-invalid",
+      "implementation_id": "offline-reference-model-0.2",
+      "profile_sha256": "8486552fa25ecd4afa28bfdb244c3609f52b809e8f5310f9e20bafac3609ed5b",
+      "level": "L1",
+      "evidence_type": "SIMULATED",
+      "test_verdict": "PASS",
+      "electrical_status": "NOT_APPLICABLE",
+      "capability": "UNVERIFIED",
+      "mode": "ENFORCING",
+      "evidence_quality": "SUFFICIENT",
+      "evidence_refs": [
+        "tests/vectors.json#L17-interval-invalid",
+        "profiles/LAB-S1-01.json"
+      ],
+      "notes": "Offline synthetic fixture comparison; no physical result."
+    },
+    "outcomes": [
+      {
+        "mode": "ENFORCING",
+        "cap_w": 10000,
+        "armed": true,
+        "sequence_floor": 1,
+        "command": "ACCEPT",
+        "rearm": "ACCEPT"
+      },
+      {
+        "mode": "ENFORCING",
+        "cap_w": 10000,
+        "armed": true,
+        "sequence_floor": 1,
+        "command": "REJECT",
+        "rearm": "NONE"
+      },
+      {
+        "mode": "ENFORCING",
+        "cap_w": 10000,
+        "armed": true,
+        "sequence_floor": 1,
+        "command": "REJECT",
+        "rearm": "NONE"
+      },
+      {
+        "mode": "ENFORCING",
+        "cap_w": 10000,
+        "armed": true,
+        "sequence_floor": 1,
+        "command": "REJECT",
+        "rearm": "NONE"
+      }
+    ],
+    "errors": []
+  },
+  {
+    "result": {
+      "edition": "0.2",
+      "trial_id": "synthetic-reference-0.2",
+      "test_id": "L18-wrong-boundary-authority-epoch",
+      "implementation_id": "offline-reference-model-0.2",
+      "profile_sha256": "8486552fa25ecd4afa28bfdb244c3609f52b809e8f5310f9e20bafac3609ed5b",
+      "level": "L1",
+      "evidence_type": "SIMULATED",
+      "test_verdict": "PASS",
+      "electrical_status": "NOT_APPLICABLE",
+      "capability": "UNVERIFIED",
+      "mode": "ENFORCING",
+      "evidence_quality": "SUFFICIENT",
+      "evidence_refs": [
+        "tests/vectors.json#L18-wrong-boundary-authority-epoch",
+        "profiles/LAB-S1-01.json"
+      ],
+      "notes": "Offline synthetic fixture comparison; no physical result."
+    },
+    "outcomes": [
+      {
+        "mode": "ENFORCING",
+        "cap_w": 7000,
+        "armed": true,
+        "sequence_floor": 1,
+        "command": "ACCEPT",
+        "rearm": "ACCEPT"
+      },
+      {
+        "mode": "ENFORCING",
+        "cap_w": 7000,
+        "armed": true,
+        "sequence_floor": 1,
+        "command": "REJECT",
+        "rearm": "NONE"
+      },
+      {
+        "mode": "ENFORCING",
+        "cap_w": 7000,
+        "armed": true,
+        "sequence_floor": 1,
+        "command": "REJECT",
+        "rearm": "NONE"
+      },
+      {
+        "mode": "ENFORCING",
+        "cap_w": 7000,
+        "armed": true,
+        "sequence_floor": 1,
+        "command": "REJECT",
+        "rearm": "NONE"
+      }
+    ],
+    "errors": []
+  },
+  {
+    "result": {
+      "edition": "0.2",
+      "trial_id": "synthetic-reference-0.2",
+      "test_id": "L19-malformed-command",
+      "implementation_id": "offline-reference-model-0.2",
+      "profile_sha256": "8486552fa25ecd4afa28bfdb244c3609f52b809e8f5310f9e20bafac3609ed5b",
+      "level": "L1",
+      "evidence_type": "SIMULATED",
+      "test_verdict": "PASS",
+      "electrical_status": "NOT_APPLICABLE",
+      "capability": "UNVERIFIED",
+      "mode": "ENFORCING",
+      "evidence_quality": "SUFFICIENT",
+      "evidence_refs": [
+        "tests/vectors.json#L19-malformed-command",
+        "profiles/LAB-S1-01.json"
+      ],
+      "notes": "Offline synthetic fixture comparison; no physical result."
+    },
+    "outcomes": [
+      {
+        "mode": "ENFORCING",
+        "cap_w": 10000,
+        "armed": true,
+        "sequence_floor": 1,
+        "command": "ACCEPT",
+        "rearm": "ACCEPT"
+      },
+      {
+        "mode": "ENFORCING",
+        "cap_w": 10000,
+        "armed": true,
+        "sequence_floor": 1,
+        "command": "REJECT",
+        "rearm": "NONE"
+      },
+      {
+        "mode": "ENFORCING",
+        "cap_w": 10000,
+        "armed": true,
+        "sequence_floor": 1,
+        "command": "REJECT",
+        "rearm": "NONE"
+      }
+    ],
+    "errors": []
+  },
+  {
+    "result": {
+      "edition": "0.2",
+      "trial_id": "synthetic-reference-0.2",
+      "test_id": "L20-priority-fault-before-rearm",
+      "implementation_id": "offline-reference-model-0.2",
+      "profile_sha256": "8486552fa25ecd4afa28bfdb244c3609f52b809e8f5310f9e20bafac3609ed5b",
+      "level": "L1",
+      "evidence_type": "SIMULATED",
+      "test_verdict": "PASS",
+      "electrical_status": "NOT_APPLICABLE",
+      "capability": "UNVERIFIED",
+      "mode": "PROTECTIVE_REQUESTED",
+      "evidence_quality": "SUFFICIENT",
+      "evidence_refs": [
+        "tests/vectors.json#L20-priority-fault-before-rearm",
+        "profiles/LAB-S1-01.json"
+      ],
+      "notes": "Offline synthetic fixture comparison; no physical result."
+    },
+    "outcomes": [
+      {
+        "mode": "PROTECTIVE_REQUESTED",
+        "cap_w": 6000,
+        "armed": false,
+        "sequence_floor": 0,
+        "command": "REJECT",
+        "rearm": "REJECT"
+      }
+    ],
+    "errors": []
+  },
+  {
+    "result": {
+      "edition": "0.2",
+      "trial_id": "synthetic-reference-0.2",
+      "test_id": "L21-restart-with-unknown-sequence-state",
+      "implementation_id": "offline-reference-model-0.2",
+      "profile_sha256": "8486552fa25ecd4afa28bfdb244c3609f52b809e8f5310f9e20bafac3609ed5b",
+      "level": "L1",
+      "evidence_type": "SIMULATED",
+      "test_verdict": "PASS",
+      "electrical_status": "NOT_APPLICABLE",
+      "capability": "UNVERIFIED",
+      "mode": "PROTECTIVE_REQUESTED",
+      "evidence_quality": "SUFFICIENT",
+      "evidence_refs": [
+        "tests/vectors.json#L21-restart-with-unknown-sequence-state",
+        "profiles/LAB-S1-01.json"
+      ],
+      "notes": "Offline synthetic fixture comparison; no physical result."
+    },
+    "outcomes": [
+      {
+        "mode": "ENFORCING",
+        "cap_w": 10000,
+        "armed": true,
+        "sequence_floor": 1,
+        "command": "ACCEPT",
+        "rearm": "ACCEPT"
+      },
+      {
+        "mode": "PROTECTIVE_REQUESTED",
+        "cap_w": 6000,
+        "armed": false,
+        "sequence_floor": 1,
+        "command": "NONE",
+        "rearm": "NONE"
+      },
+      {
+        "mode": "PROTECTIVE_REQUESTED",
+        "cap_w": 6000,
+        "armed": false,
+        "sequence_floor": 1,
+        "command": "REJECT",
+        "rearm": "NONE"
+      }
+    ],
+    "errors": []
+  },
+  {
+    "result": {
+      "edition": "0.2",
+      "trial_id": "synthetic-reference-0.2",
+      "test_id": "L22-future-command-rearm",
+      "implementation_id": "offline-reference-model-0.2",
+      "profile_sha256": "8486552fa25ecd4afa28bfdb244c3609f52b809e8f5310f9e20bafac3609ed5b",
+      "level": "L1",
+      "evidence_type": "SIMULATED",
+      "test_verdict": "PASS",
+      "electrical_status": "NOT_APPLICABLE",
+      "capability": "UNVERIFIED",
+      "mode": "FALLBACK",
+      "evidence_quality": "SUFFICIENT",
+      "evidence_refs": [
+        "tests/vectors.json#L22-future-command-rearm",
+        "profiles/LAB-S1-01.json"
+      ],
+      "notes": "Offline synthetic fixture comparison; no physical result."
+    },
+    "outcomes": [
+      {
+        "mode": "FALLBACK",
+        "cap_w": 6000,
+        "armed": true,
+        "sequence_floor": 1,
+        "command": "ACCEPT",
+        "rearm": "ACCEPT"
+      },
+      {
+        "mode": "ENFORCING",
+        "cap_w": 10000,
+        "armed": true,
+        "sequence_floor": 1,
+        "command": "NONE",
+        "rearm": "NONE"
+      },
+      {
+        "mode": "FALLBACK",
+        "cap_w": 6000,
+        "armed": true,
+        "sequence_floor": 1,
+        "command": "NONE",
+        "rearm": "NONE"
+      }
+    ],
+    "errors": []
+  },
+  {
+    "result": {
+      "edition": "0.2",
+      "trial_id": "synthetic-reference-0.2",
+      "test_id": "L23-exclusive-owner-loss",
+      "implementation_id": "offline-reference-model-0.2",
+      "profile_sha256": "8486552fa25ecd4afa28bfdb244c3609f52b809e8f5310f9e20bafac3609ed5b",
+      "level": "L1",
+      "evidence_type": "SIMULATED",
+      "test_verdict": "PASS",
+      "electrical_status": "NOT_APPLICABLE",
+      "capability": "UNVERIFIED",
+      "mode": "INHIBITED",
+      "evidence_quality": "SUFFICIENT",
+      "evidence_refs": [
+        "tests/vectors.json#L23-exclusive-owner-loss",
+        "profiles/LAB-S1-01.json"
+      ],
+      "notes": "Offline synthetic fixture comparison; no physical result."
+    },
+    "outcomes": [
+      {
+        "mode": "ENFORCING",
+        "cap_w": 10000,
+        "armed": true,
+        "sequence_floor": 1,
+        "command": "ACCEPT",
+        "rearm": "ACCEPT"
+      },
+      {
+        "mode": "PROTECTIVE_REQUESTED",
+        "cap_w": 6000,
+        "armed": false,
+        "sequence_floor": 1,
+        "command": "NONE",
+        "rearm": "NONE"
+      },
+      {
+        "mode": "INHIBITED",
+        "cap_w": 6000,
+        "armed": false,
+        "sequence_floor": 1,
+        "command": "NONE",
+        "rearm": "NONE"
+      },
+      {
+        "mode": "INHIBITED",
+        "cap_w": 6000,
+        "armed": false,
+        "sequence_floor": 2,
+        "command": "ACCEPT",
+        "rearm": "NONE"
+      },
+      {
+        "mode": "INHIBITED",
+        "cap_w": 6000,
+        "armed": false,
+        "sequence_floor": 2,
+        "command": "NONE",
+        "rearm": "REJECT"
+      }
+    ],
+    "errors": []
+  },
+  {
+    "result": {
+      "edition": "0.2",
+      "trial_id": "synthetic-reference-0.2",
+      "test_id": "M01-negative-test",
+      "implementation_id": "offline-reference-model-0.2",
+      "profile_sha256": "8486552fa25ecd4afa28bfdb244c3609f52b809e8f5310f9e20bafac3609ed5b",
+      "level": "L1",
+      "evidence_type": "SIMULATED",
+      "test_verdict": "PASS",
+      "electrical_status": "NON_COMPLIANT",
+      "capability": "UNVERIFIED",
+      "mode": "NOT_APPLICABLE",
+      "evidence_quality": "INSUFFICIENT",
+      "evidence_refs": [
+        "tests/vectors.json#M01-negative-test",
+        "profiles/LAB-S1-01.json"
+      ],
+      "notes": "Offline synthetic fixture comparison; no physical result."
+    },
+    "outcomes": [
+      {
+        "intervals": [
+          "COMPLIANT",
+          "UNVERIFIED",
+          "NON_COMPLIANT",
+          "UNVERIFIED"
+        ],
+        "electrical_status": "NON_COMPLIANT",
+        "malformed": false
+      }
+    ],
+    "errors": []
+  },
+  {
+    "result": {
+      "edition": "0.2",
+      "trial_id": "synthetic-reference-0.2",
+      "test_id": "M02-missing",
+      "implementation_id": "offline-reference-model-0.2",
+      "profile_sha256": "8486552fa25ecd4afa28bfdb244c3609f52b809e8f5310f9e20bafac3609ed5b",
+      "level": "L1",
+      "evidence_type": "SIMULATED",
+      "test_verdict": "PASS",
+      "electrical_status": "UNVERIFIED",
+      "capability": "UNVERIFIED",
+      "mode": "NOT_APPLICABLE",
+      "evidence_quality": "INSUFFICIENT",
+      "evidence_refs": [
+        "tests/vectors.json#M02-missing",
+        "profiles/LAB-S1-01.json"
+      ],
+      "notes": "Offline synthetic fixture comparison; no physical result."
+    },
+    "outcomes": [
+      {
+        "intervals": [
+          "COMPLIANT",
+          "UNVERIFIED"
+        ],
+        "electrical_status": "UNVERIFIED",
+        "malformed": false
+      }
+    ],
+    "errors": []
+  },
+  {
+    "result": {
+      "edition": "0.2",
+      "trial_id": "synthetic-reference-0.2",
+      "test_id": "M03-boundary",
+      "implementation_id": "offline-reference-model-0.2",
+      "profile_sha256": "8486552fa25ecd4afa28bfdb244c3609f52b809e8f5310f9e20bafac3609ed5b",
+      "level": "L1",
+      "evidence_type": "SIMULATED",
+      "test_verdict": "PASS",
+      "electrical_status": "NON_COMPLIANT",
+      "capability": "UNVERIFIED",
+      "mode": "NOT_APPLICABLE",
+      "evidence_quality": "INSUFFICIENT",
+      "evidence_refs": [
+        "tests/vectors.json#M03-boundary",
+        "profiles/LAB-S1-01.json"
+      ],
+      "notes": "Offline synthetic fixture comparison; no physical result."
+    },
+    "outcomes": [
+      {
+        "intervals": [
+          "COMPLIANT",
+          "UNVERIFIED",
+          "NON_COMPLIANT"
+        ],
+        "electrical_status": "NON_COMPLIANT",
+        "malformed": false
+      }
+    ],
+    "errors": []
+  },
+  {
+    "result": {
+      "edition": "0.2",
+      "trial_id": "synthetic-reference-0.2",
+      "test_id": "M04-all-compliant",
+      "implementation_id": "offline-reference-model-0.2",
+      "profile_sha256": "8486552fa25ecd4afa28bfdb244c3609f52b809e8f5310f9e20bafac3609ed5b",
+      "level": "L1",
+      "evidence_type": "SIMULATED",
+      "test_verdict": "PASS",
+      "electrical_status": "COMPLIANT",
+      "capability": "UNVERIFIED",
+      "mode": "NOT_APPLICABLE",
+      "evidence_quality": "SUFFICIENT",
+      "evidence_refs": [
+        "tests/vectors.json#M04-all-compliant",
+        "profiles/LAB-S1-01.json"
+      ],
+      "notes": "Offline synthetic fixture comparison; no physical result."
+    },
+    "outcomes": [
+      {
+        "intervals": [
+          "COMPLIANT",
+          "COMPLIANT"
+        ],
+        "electrical_status": "COMPLIANT",
+        "malformed": false
+      }
+    ],
+    "errors": []
+  },
+  {
+    "result": {
+      "edition": "0.2",
+      "trial_id": "synthetic-reference-0.2",
+      "test_id": "M05-uncertainty-quality",
+      "implementation_id": "offline-reference-model-0.2",
+      "profile_sha256": "8486552fa25ecd4afa28bfdb244c3609f52b809e8f5310f9e20bafac3609ed5b",
+      "level": "L1",
+      "evidence_type": "SIMULATED",
+      "test_verdict": "PASS",
+      "electrical_status": "UNVERIFIED",
+      "capability": "UNVERIFIED",
+      "mode": "NOT_APPLICABLE",
+      "evidence_quality": "INSUFFICIENT",
+      "evidence_refs": [
+        "tests/vectors.json#M05-uncertainty-quality",
+        "profiles/LAB-S1-01.json"
+      ],
+      "notes": "Offline synthetic fixture comparison; no physical result."
+    },
+    "outcomes": [
+      {
+        "intervals": [
+          "UNVERIFIED",
+          "UNVERIFIED"
+        ],
+        "electrical_status": "UNVERIFIED",
+        "malformed": false
+      }
+    ],
+    "errors": []
+  },
+  {
+    "result": {
+      "edition": "0.2",
+      "trial_id": "synthetic-reference-0.2",
+      "test_id": "M06-duplicate",
+      "implementation_id": "offline-reference-model-0.2",
+      "profile_sha256": "8486552fa25ecd4afa28bfdb244c3609f52b809e8f5310f9e20bafac3609ed5b",
+      "level": "L1",
+      "evidence_type": "SIMULATED",
+      "test_verdict": "PASS",
+      "electrical_status": "UNVERIFIED",
+      "capability": "UNVERIFIED",
+      "mode": "NOT_APPLICABLE",
+      "evidence_quality": "INSUFFICIENT",
+      "evidence_refs": [
+        "tests/vectors.json#M06-duplicate",
+        "profiles/LAB-S1-01.json"
+      ],
+      "notes": "Offline synthetic fixture comparison; no physical result."
+    },
+    "outcomes": [
+      {
+        "intervals": [
+          "UNVERIFIED",
+          "COMPLIANT"
+        ],
+        "electrical_status": "UNVERIFIED",
+        "malformed": true
+      }
+    ],
+    "errors": []
+  },
+  {
+    "result": {
+      "edition": "0.2",
+      "trial_id": "synthetic-reference-0.2",
+      "test_id": "M07-transition-ceiling",
+      "implementation_id": "offline-reference-model-0.2",
+      "profile_sha256": "8486552fa25ecd4afa28bfdb244c3609f52b809e8f5310f9e20bafac3609ed5b",
+      "level": "L1",
+      "evidence_type": "SIMULATED",
+      "test_verdict": "PASS",
+      "electrical_status": "NON_COMPLIANT",
+      "capability": "UNVERIFIED",
+      "mode": "NOT_APPLICABLE",
+      "evidence_quality": "SUFFICIENT",
+      "evidence_refs": [
+        "tests/vectors.json#M07-transition-ceiling",
+        "profiles/LAB-S1-01.json"
+      ],
+      "notes": "Offline synthetic fixture comparison; no physical result."
+    },
+    "outcomes": [
+      {
+        "intervals": [
+          "COMPLIANT",
+          "NON_COMPLIANT",
+          "COMPLIANT"
+        ],
+        "electrical_status": "NON_COMPLIANT",
+        "malformed": false
+      }
+    ],
+    "errors": []
+  },
+  {
+    "result": {
+      "edition": "0.2",
+      "trial_id": "synthetic-reference-0.2",
+      "test_id": "M08-unaligned",
+      "implementation_id": "offline-reference-model-0.2",
+      "profile_sha256": "8486552fa25ecd4afa28bfdb244c3609f52b809e8f5310f9e20bafac3609ed5b",
+      "level": "L1",
+      "evidence_type": "SIMULATED",
+      "test_verdict": "PASS",
+      "electrical_status": "UNVERIFIED",
+      "capability": "UNVERIFIED",
+      "mode": "NOT_APPLICABLE",
+      "evidence_quality": "INSUFFICIENT",
+      "evidence_refs": [
+        "tests/vectors.json#M08-unaligned",
+        "profiles/LAB-S1-01.json"
+      ],
+      "notes": "Offline synthetic fixture comparison; no physical result."
+    },
+    "outcomes": [
+      {
+        "intervals": [
+          "COMPLIANT",
+          "UNVERIFIED"
+        ],
+        "electrical_status": "UNVERIFIED",
+        "malformed": true
+      }
+    ],
+    "errors": []
+  },
+  {
+    "result": {
+      "edition": "0.2",
+      "trial_id": "synthetic-reference-0.2",
+      "test_id": "C01-deadline",
+      "implementation_id": "offline-reference-model-0.2",
+      "profile_sha256": "8486552fa25ecd4afa28bfdb244c3609f52b809e8f5310f9e20bafac3609ed5b",
+      "level": "L1",
+      "evidence_type": "SIMULATED",
+      "test_verdict": "PASS",
+      "electrical_status": "NOT_APPLICABLE",
+      "capability": "UNVERIFIED",
+      "mode": "NOT_APPLICABLE",
+      "evidence_quality": "SUFFICIENT",
+      "evidence_refs": [
+        "tests/vectors.json#C01-deadline",
+        "profiles/LAB-S1-01.json"
+      ],
+      "notes": "Offline synthetic fixture comparison; no physical result."
+    },
+    "outcomes": [
+      [
+        10000,
+        10000,
+        10000,
+        10000,
+        10000,
+        10000,
+        10000,
+        10000,
+        10000,
+        10000,
+        6000,
+        6000,
+        6000
+      ]
+    ],
+    "errors": []
+  },
+  {
+    "result": {
+      "edition": "0.2",
+      "trial_id": "synthetic-reference-0.2",
+      "test_id": "C02-overlapping-reductions",
+      "implementation_id": "offline-reference-model-0.2",
+      "profile_sha256": "8486552fa25ecd4afa28bfdb244c3609f52b809e8f5310f9e20bafac3609ed5b",
+      "level": "L1",
+      "evidence_type": "SIMULATED",
+      "test_verdict": "PASS",
+      "electrical_status": "NOT_APPLICABLE",
+      "capability": "UNVERIFIED",
+      "mode": "NOT_APPLICABLE",
+      "evidence_quality": "SUFFICIENT",
+      "evidence_refs": [
+        "tests/vectors.json#C02-overlapping-reductions",
+        "profiles/LAB-S1-01.json"
+      ],
+      "notes": "Offline synthetic fixture comparison; no physical result."
+    },
+    "outcomes": [
+      [
+        10000,
+        10000,
+        10000,
+        10000,
+        10000,
+        8000,
+        8000,
+        8000,
+        8000,
+        8000,
+        8000,
+        8000,
+        8000,
+        8000,
+        8000,
+        6000,
+        6000
+      ]
+    ],
+    "errors": []
+  },
+  {
+    "result": {
+      "edition": "0.2",
+      "trial_id": "synthetic-reference-0.2",
+      "test_id": "C03-valid-increase",
+      "implementation_id": "offline-reference-model-0.2",
+      "profile_sha256": "8486552fa25ecd4afa28bfdb244c3609f52b809e8f5310f9e20bafac3609ed5b",
+      "level": "L1",
+      "evidence_type": "SIMULATED",
+      "test_verdict": "PASS",
+      "electrical_status": "NOT_APPLICABLE",
+      "capability": "UNVERIFIED",
+      "mode": "NOT_APPLICABLE",
+      "evidence_quality": "SUFFICIENT",
+      "evidence_refs": [
+        "tests/vectors.json#C03-valid-increase",
+        "profiles/LAB-S1-01.json"
+      ],
+      "notes": "Offline synthetic fixture comparison; no physical result."
+    },
+    "outcomes": [
+      [
+        10000,
+        10000,
+        10000,
+        10000,
+        9000,
+        9000,
+        9000,
+        9000,
+        9000,
+        9000
+      ]
+    ],
+    "errors": []
+  },
+  {
+    "result": {
+      "edition": "0.2",
+      "trial_id": "synthetic-reference-0.2",
+      "test_id": "C04-no-transition",
+      "implementation_id": "offline-reference-model-0.2",
+      "profile_sha256": "05a454b96d8abccc71588aacb7b3fdf82e2508a9a84063433805fcd561575f9c",
+      "level": "L1",
+      "evidence_type": "SIMULATED",
+      "test_verdict": "PASS",
+      "electrical_status": "NOT_APPLICABLE",
+      "capability": "UNVERIFIED",
+      "mode": "NOT_APPLICABLE",
+      "evidence_quality": "SUFFICIENT",
+      "evidence_refs": [
+        "tests/vectors.json#C04-no-transition",
+        "profiles/LAB-S1-01-C04.json"
+      ],
+      "notes": "Offline synthetic fixture comparison; no physical result."
+    },
+    "outcomes": [
+      [
+        6000,
+        6000,
+        6000,
+        6000
+      ]
+    ],
+    "errors": []
+  },
+  {
+    "result": {
+      "edition": "0.2",
+      "trial_id": "synthetic-reference-0.2",
+      "test_id": "C05-transition-ceiling",
+      "implementation_id": "offline-reference-model-0.2",
+      "profile_sha256": "9f2545af8dc032d0cdc223d458cf5c314e2e945f988786c09e2a1aebbc09fc7f",
+      "level": "L1",
+      "evidence_type": "SIMULATED",
+      "test_verdict": "PASS",
+      "electrical_status": "NOT_APPLICABLE",
+      "capability": "UNVERIFIED",
+      "mode": "NOT_APPLICABLE",
+      "evidence_quality": "SUFFICIENT",
+      "evidence_refs": [
+        "tests/vectors.json#C05-transition-ceiling",
+        "profiles/LAB-S1-01-C05.json"
+      ],
+      "notes": "Offline synthetic fixture comparison; no physical result."
+    },
+    "outcomes": [
+      [
+        8500,
+        8500,
+        8500,
+        8500,
+        8500,
+        8500,
+        8500,
+        8500,
+        8500,
+        8500,
+        6000,
+        6000
+      ]
+    ],
+    "errors": []
+  }
+]

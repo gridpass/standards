@@ -1,0 +1,56 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:gpfcc:0.2:command",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "edition": {
+      "const": "0.2"
+    },
+    "connection_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 512
+    },
+    "authority_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 512
+    },
+    "epoch": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 512
+    },
+    "sequence": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 9007199254740991
+    },
+    "from_utc_ms": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 9007199254740991
+    },
+    "until_utc_ms": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 9007199254740991
+    },
+    "cap_w": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 9007199254740991
+    }
+  },
+  "required": [
+    "edition",
+    "connection_id",
+    "authority_id",
+    "epoch",
+    "sequence",
+    "from_utc_ms",
+    "until_utc_ms",
+    "cap_w"
+  ]
+}

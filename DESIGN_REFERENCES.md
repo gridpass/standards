@@ -1,0 +1,16 @@
+# Informative design references and overlap register
+
+Reviewed 9 December 2026. These are references for specification design, not normative incorporation or formal conformity. For documents whose full text was not available, only the published scope was used.
+
+| Reference | Adopted design pattern | Remaining gap |
+|---|---|---|
+| [ENA EREC G100 Issue 2 A2, 2023](https://www.ena-eng.org/ena-docs/Index?Action=ViewDetail&EID=101469&tab=introduction) | Explicit operating states, distinct type/installation verification and evidence forms. | Apply only where the actual DNO accepts the relevant requirements; no G100 claim. |
+| [Dutch RTI v1.1, 2025](https://www.netbeheernederland.nl/realtime-interface/realtime-interface-verdieping) | Separate interface specification, implementation document, data model and test plan. | S1 does not implement RTI wire semantics; a dedicated operator profile and integration assessment are required. |
+| [OpenADR 3](https://www.openadr.org/specification), [certification](https://www.openadr.org/openadr-3-certification) | Versioned machine-readable contracts, local test assets, separately administered certification. | S1 is not an OpenADR profile or certified product; dispatch authority and mapping need agreement. |
+| [W3C testable conformance methodology](https://www.w3.org/TR/test-methodology/) and [process](https://www.w3.org/policies/process/) | Identifiable requirements, executable examples, review and evidence from independent implementations before advancement. | One oracle is not independent interoperability evidence. |
+| [ISO/IEC Directives](https://www.iso.org/directives-and-policies.html) | Scope, terms, mandatory provisions, references and separate informative material. | Not a formally approved ISO/IEC deliverable. |
+| [prEN 50763:2026](https://standardsdevelopment.bsigroup.com/projects/2026-03014) | Align with the emerging common service-characterisation and delivery-verification concepts. | Official scope reviewed; full draft and clause crosswalk not obtained. Distinguish S1 controller behaviour from service assessment; do not claim novelty or alignment at clause level. |
+| [ANSI/CAN/UL 3141 Ed.1, Nov 2026](https://www.shopulstandards.com/ProductDetail.aspx?productId=UL3141_1_S_20261118) | Treat the complete limiting function and premises integration as an assessment boundary. | Official public scope only; North American electrical context; no UL conformity claim. |
+| [EU Directive 2024/1711](https://eur-lex.europa.eu/eli/dir/2024/1711/oj) | Separate certified power control system, legal authorisation and operator agreement. | National recognition, scope and authorised certifier remain to be established. |
+
+The next formal work item is a clause-level overlap matrix: operator need, existing normative clause, coverage, extension rationale, applicable voltage/use case, external reviewer and disposition. The European draft should be obtained through the applicable national standards process before proposing a competing standard. Existing IEC 61850, IEC 60870-5-104, IEC 62443 and applicable electrical/safety standards remain candidates for project-specific interface, hardware and security profiles. Their actual clauses and edition/transition requirements are not asserted here. No third-party normative text is reproduced.

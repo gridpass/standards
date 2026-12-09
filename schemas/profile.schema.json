@@ -1,0 +1,226 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:gpfcc:0.2:profile",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "edition": {
+      "const": "0.2"
+    },
+    "profile_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 512
+    },
+    "profile_type": {
+      "enum": [
+        "LAB",
+        "SITE"
+      ]
+    },
+    "connection_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 512
+    },
+    "connection_holder": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 512
+    },
+    "operator_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 512
+    },
+    "authority_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 512
+    },
+    "epoch": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 512
+    },
+    "poc_description": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 512
+    },
+    "fallback_w": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 9007199254740991
+    },
+    "max_import_w": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 9007199254740991
+    },
+    "margin_w": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 9007199254740991
+    },
+    "max_uncertainty_w": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 9007199254740991
+    },
+    "measurement_interval_ms": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 9007199254740991
+    },
+    "detection_budget_ms": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 9007199254740991
+    },
+    "response_budget_ms": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 9007199254740991
+    },
+    "transition_allowed": {
+      "type": "boolean"
+    },
+    "transition_ceiling_w": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 9007199254740991
+    },
+    "max_allowance_ms": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 9007199254740991
+    },
+    "clock_quality_policy": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 512
+    },
+    "measurement_policy": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 512
+    },
+    "guard_policy": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 512
+    },
+    "restoration_policy": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 512
+    },
+    "approval_references": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "connection": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 512
+        },
+        "transition": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 512
+        },
+        "measurement": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 512
+        },
+        "fallback": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 512
+        },
+        "protection": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 512
+        },
+        "assessment": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 512
+        }
+      },
+      "required": [
+        "connection",
+        "transition",
+        "measurement",
+        "fallback",
+        "protection",
+        "assessment"
+      ]
+    },
+    "max_evaluation_period_ms": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 9007199254740991
+    },
+    "max_measurement_age_ms": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 9007199254740991
+    },
+    "max_operator_health_age_ms": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 9007199254740991
+    },
+    "max_clock_error_ms": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 9007199254740991
+    },
+    "max_alignment_error_ms": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 9007199254740991
+    },
+    "max_recovery_ramp_w_per_s": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 9007199254740991
+    }
+  },
+  "required": [
+    "edition",
+    "profile_id",
+    "profile_type",
+    "connection_id",
+    "connection_holder",
+    "operator_id",
+    "authority_id",
+    "epoch",
+    "poc_description",
+    "fallback_w",
+    "max_import_w",
+    "margin_w",
+    "max_uncertainty_w",
+    "measurement_interval_ms",
+    "detection_budget_ms",
+    "response_budget_ms",
+    "transition_allowed",
+    "transition_ceiling_w",
+    "max_allowance_ms",
+    "clock_quality_policy",
+    "measurement_policy",
+    "guard_policy",
+    "restoration_policy",
+    "approval_references",
+    "max_evaluation_period_ms",
+    "max_measurement_age_ms",
+    "max_operator_health_age_ms",
+    "max_clock_error_ms",
+    "max_alignment_error_ms",
+    "max_recovery_ramp_w_per_s"
+  ]
+}

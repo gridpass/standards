@@ -1,0 +1,114 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:gpfcc:0.2:result",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "edition": {
+      "const": "0.2"
+    },
+    "trial_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 512
+    },
+    "test_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 512
+    },
+    "implementation_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 512
+    },
+    "profile_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "level": {
+      "enum": [
+        "L0",
+        "L1",
+        "L2",
+        "L3"
+      ]
+    },
+    "evidence_type": {
+      "enum": [
+        "SIMULATED",
+        "MEASURED",
+        "INSPECTION"
+      ]
+    },
+    "test_verdict": {
+      "enum": [
+        "PASS",
+        "FAIL",
+        "BLOCKED",
+        "UNVERIFIED"
+      ]
+    },
+    "electrical_status": {
+      "enum": [
+        "COMPLIANT",
+        "NON_COMPLIANT",
+        "UNVERIFIED",
+        "NOT_APPLICABLE"
+      ]
+    },
+    "capability": {
+      "enum": [
+        "AVAILABLE",
+        "UNAVAILABLE",
+        "UNVERIFIED"
+      ]
+    },
+    "mode": {
+      "enum": [
+        "INHIBITED",
+        "FALLBACK",
+        "ENFORCING",
+        "PROTECTIVE_REQUESTED",
+        "NOT_APPLICABLE"
+      ]
+    },
+    "evidence_quality": {
+      "enum": [
+        "SUFFICIENT",
+        "INSUFFICIENT",
+        "NOT_APPLICABLE"
+      ]
+    },
+    "evidence_refs": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 512
+      },
+      "minItems": 1
+    },
+    "notes": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 512
+    }
+  },
+  "required": [
+    "edition",
+    "trial_id",
+    "test_id",
+    "implementation_id",
+    "profile_sha256",
+    "level",
+    "evidence_type",
+    "test_verdict",
+    "electrical_status",
+    "capability",
+    "mode",
+    "evidence_quality",
+    "evidence_refs",
+    "notes"
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "edition": "0.2",
+  "connection_id": "LAB-POC-01",
+  "authority_id": "LAB-AUTH",
+  "epoch": "LAB-EPOCH-01",
+  "sequence": 1,
+  "from_utc_ms": 1800000000000,
+  "until_utc_ms": 1800000010000,
+  "cap_w": 10000
+}
