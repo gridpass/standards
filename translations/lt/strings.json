@@ -1,0 +1,10 @@
+{
+  "language_name": "Lietuvių",
+  "eyebrow": "GridPass techninė specifikacija",
+  "subtitle": "Funkcinė specifikacija ir atitikties tikrinimas vartotojo pusėje valdomam aktyviosios galios importui",
+  "edition_line": "0.2.1 redakcija · Viešas darbinis projektas, prašoma pastabų · 2026 m. gruodžio 10 d.",
+  "status_title": "Šio dokumento statusas",
+  "status_text": "Siūloma techninė specifikacija, skirta peržiūrai. Tai nėra pripažintas standartas, sertifikavimo schema ar leidimas eksploatuoti. Fizinė kvalifikacija ir išorinė peržiūra dar neatlikta.",
+  "translation_title": "Vertimas",
+  "translation_notice": "Iš dalies mašininiu būdu parengtas anglų kalbos 0.2.1 redakcijos vertimas. Jo dar neperžiūrėjo gimtąja lietuvių kalba kalbantis inžinierius. Vienintelė autentiška versija yra anglų kalbos tekstas. Pataisymų laukiame adresu github.com/gridpass/standards."
+}

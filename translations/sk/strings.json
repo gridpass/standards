@@ -1,0 +1,10 @@
+{
+  "language_name": "Slovenčina",
+  "eyebrow": "Technická špecifikácia GridPass",
+  "subtitle": "Funkčná špecifikácia a overenie zhody pre riadenie odberu činného výkonu na strane zákazníka",
+  "edition_line": "Vydanie 0.2.1 · Verejný pracovný návrh, výzva na pripomienky · 10. decembra 2026",
+  "status_title": "Stav tohto dokumentu",
+  "status_text": "Navrhovaná technická špecifikácia na posúdenie. Nie je uznanou normou, certifikačnou schémou ani povolením na prevádzku. Fyzická kvalifikácia a externé posúdenie zostávajú otvorené.",
+  "translation_title": "Preklad",
+  "translation_notice": "Strojovo podporovaný preklad anglického vydania 0.2.1. Zatiaľ ho neskontroloval inžinier, ktorého materinským jazykom je slovenčina. Jediným autoritatívnym znením je anglický text. Opravy sú vítané na github.com/gridpass/standards."
+}

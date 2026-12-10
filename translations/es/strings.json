@@ -1,0 +1,10 @@
+{
+  "language_name": "Español",
+  "eyebrow": "Especificación técnica de GridPass",
+  "subtitle": "Especificación funcional y verificación de la conformidad del control de la importación de potencia activa por parte del cliente",
+  "edition_line": "Edición 0.2.1 · Borrador de trabajo público, solicitud de comentarios · 10 de diciembre de 2026",
+  "status_title": "Estado de este documento",
+  "status_text": "Especificación técnica propuesta para su revisión. No es una norma reconocida, un esquema de certificación ni una autorización para operar. La cualificación física y la revisión externa siguen pendientes.",
+  "translation_title": "Traducción",
+  "translation_notice": "Traducción asistida por máquina de la edición inglesa 0.2.1. Todavía no ha sido revisada por un ingeniero hablante nativo. El texto inglés es la única versión auténtica. Se agradecen las correcciones en github.com/gridpass/standards."
+}

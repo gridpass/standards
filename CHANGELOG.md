@@ -1,5 +1,16 @@
 # Change log
 
+## 0.2.1 — 10 December 2026
+
+Editorial edition. `GP-FCC-01.md`, `GP-FCC-02.md`, the schemas, profiles and test vectors are byte-identical to 0.2.
+
+- Added the transition guide for ministries, regulators and system operators (`ADOPTION.md`) and the national annex template.
+- Added translations into the 23 other official EU languages, machine-assisted and not yet reviewed, with the official EU terms (`translations/`).
+- Added governance, contributing, security, citation and licence metadata files, and an automated check of the reference tests and translations.
+- Rewrote the readme. Moved the repository to github.com/gridpass/standards; earlier links redirect.
+- PDFs are now built per language and attached to the release instead of stored in the repository.
+- Recorded editor comments on 0.2 in `DISPOSITIONS.md`, deferred to 0.3.
+
 ## 0.2 — 9 December 2026
 
-First public working draft. Introduces S1 functional semantics, three JSON Schemas, reference profiles, verification procedures, traceability and an offline reference test suite. Publication notices, licences and comment process are editorial release changes; no technical clause, schema or test vector has changed from the reviewed 0.2 candidate. Hardware and site assessments remain NOT RUN.
+First public working draft. Introduces S1 functional semantics, three JSON Schemas, reference profiles, verification procedures, traceability and an offline reference test suite. Hardware and site assessments remain NOT RUN. Replaces a private scoping document (0.1) with a narrower normative scope.

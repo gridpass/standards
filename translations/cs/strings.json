@@ -1,0 +1,10 @@
+{
+  "language_name": "Čeština",
+  "eyebrow": "Technická specifikace GridPass",
+  "subtitle": "Funkční specifikace a ověřování shody pro řízení odběru činného výkonu na straně zákazníka",
+  "edition_line": "Vydání 0.2.1 · Veřejný pracovní návrh, výzva k připomínkám · 10. prosince 2026",
+  "status_title": "Stav tohoto dokumentu",
+  "status_text": "Navrhovaná technická specifikace k posouzení. Nejde o uznávanou normu, certifikační schéma ani povolení k provozu. Fyzická kvalifikace a externí posouzení zůstávají otevřené.",
+  "translation_title": "Překlad",
+  "translation_notice": "Strojově podporovaný překlad anglického vydání 0.2.1. Dosud jej nezkontroloval inženýr, jehož mateřským jazykem je čeština. Jedinou závaznou verzí je anglický text. Opravy uvítáme na github.com/gridpass/standards."
+}

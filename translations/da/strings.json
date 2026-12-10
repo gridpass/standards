@@ -1,0 +1,10 @@
+{
+  "language_name": "Dansk",
+  "eyebrow": "GridPass teknisk specifikation",
+  "subtitle": "Funktionel specifikation og overensstemmelsesverifikation for kundesidig styring af aktiv effekt ved import",
+  "edition_line": "Udgave 0.2.1 · Offentligt arbejdsudkast, anmodning om kommentarer · 10. december 2026",
+  "status_title": "Dette dokuments status",
+  "status_text": "Foreslået teknisk specifikation til gennemgang. Ikke en anerkendt standard, certificeringsordning eller tilladelse til drift. Fysisk kvalificering og ekstern gennemgang er stadig åbne.",
+  "translation_title": "Oversættelse",
+  "translation_notice": "Maskinassisteret oversættelse af den engelske udgave 0.2.1. Den er endnu ikke gennemgået af en ingeniør med dansk som modersmål. Den engelske tekst er den eneste autoritative version. Rettelser modtages gerne på github.com/gridpass/standards."
+}

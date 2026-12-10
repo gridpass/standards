@@ -1,0 +1,12 @@
+version = 1
+
+[[annotations]]
+path = ["tests/*.py", "tests/requirements.txt", "tools/*.py", ".github/**"]
+SPDX-FileCopyrightText = "2026 GridPass contributors"
+SPDX-License-Identifier = "Apache-2.0"
+
+[[annotations]]
+path = ["**"]
+precedence = "closest"
+SPDX-FileCopyrightText = "2026 GridPass contributors"
+SPDX-License-Identifier = "CC-BY-4.0"

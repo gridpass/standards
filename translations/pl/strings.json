@@ -1,0 +1,10 @@
+{
+  "language_name": "Polski",
+  "eyebrow": "Specyfikacja techniczna GridPass",
+  "subtitle": "Specyfikacja funkcjonalna i weryfikacja zgodności dla sterowania poborem mocy czynnej po stronie odbiorcy",
+  "edition_line": "Wydanie 0.2.1 · Publiczny projekt roboczy, konsultacje · 10 grudnia 2026",
+  "status_title": "Status tego dokumentu",
+  "status_text": "Proponowana specyfikacja techniczna do oceny. Nie jest uznaną normą, systemem certyfikacji ani zezwoleniem na eksploatację. Kwalifikacja fizyczna i ocena zewnętrzna pozostają otwarte.",
+  "translation_title": "Tłumaczenie",
+  "translation_notice": "Tłumaczenie wspomagane maszynowo angielskiego wydania 0.2.1. Nie zostało jeszcze zweryfikowane przez inżyniera, dla którego polski jest językiem ojczystym. Jedyną wiążącą wersją jest tekst angielski. Uwagi i poprawki prosimy zgłaszać pod adresem github.com/gridpass/standards."
+}
