@@ -25,7 +25,7 @@ Edit the file under `translations/<code>/` and send a pull request. Keep require
 
 ## Add a national annex
 
-Copy `NATIONAL_ANNEX_TEMPLATE.md` to `national/<country code>/ANNEX.md`, fill it in and send a pull request. The issuing body remains the owner of its annex.
+Copy `NATIONAL_ANNEX_TEMPLATE.md` to `national/<country code>/ANNEX.md`, fill it in and send a pull request. `national/EXAMPLE/` holds a completed annex for a fictional country and a site profile that satisfies it. The issuing body remains the owner of its annex.
 
 ## Sign-off
 
