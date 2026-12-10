@@ -1,5 +1,9 @@
 # Change log
 
+## Unreleased
+
+- Added a worked example of a completed national annex with a matching site profile (`national/EXAMPLE/`).
+
 ## 0.2.1 — 10 December 2026
 
 Editorial edition. `GP-FCC-01.md`, `GP-FCC-02.md`, the schemas, profiles and test vectors are byte-identical to 0.2.

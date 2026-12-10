@@ -13,3 +13,4 @@ jobs:
       - run: python -m pip install -r tests/requirements.txt
       - run: python tests/run_reference_tests.py
       - run: python tools/check_translations.py
+      - run: python -c "import sys, json; sys.path.insert(0, 'tests'); from reference_model import profile_valid; assert profile_valid(json.load(open('national/EXAMPLE/profile.json')))"
