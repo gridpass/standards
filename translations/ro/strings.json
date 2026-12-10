@@ -1,0 +1,10 @@
+{
+  "language_name": "Română",
+  "eyebrow": "Specificație tehnică GridPass",
+  "subtitle": "Specificație funcțională și verificarea conformității pentru controlul importului de putere activă pe partea clientului",
+  "edition_line": "Ediția 0.2.1 · Proiect de lucru public, cerere de comentarii · 10 decembrie 2026",
+  "status_title": "Statutul acestui document",
+  "status_text": "Specificație tehnică propusă, supusă analizei. Nu este un standard recunoscut, o schemă de certificare sau o permisiune de funcționare. Calificarea fizică și analiza externă rămân deschise.",
+  "translation_title": "Traducere",
+  "translation_notice": "Traducere asistată automat a ediției 0.2.1 în limba engleză. Aceasta nu a fost încă revizuită de un inginer vorbitor nativ de limbă română. Singura versiune autorizată este textul în limba engleză. Corecturile sunt binevenite la github.com/gridpass/standards."
+}

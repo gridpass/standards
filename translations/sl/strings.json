@@ -1,0 +1,10 @@
+{
+  "language_name": "Slovenščina",
+  "eyebrow": "Tehnična specifikacija GridPass",
+  "subtitle": "Funkcionalna specifikacija in preverjanje skladnosti za nadzor odjema delovne moči na strani odjemalca",
+  "edition_line": "Izdaja 0.2.1 · Javni delovni osnutek, poziv k pripombam · 10. decembra 2026",
+  "status_title": "Status tega dokumenta",
+  "status_text": "Predlagana tehnična specifikacija za pregled. Ni priznan standard, shema certificiranja ali dovoljenje za obratovanje. Fizična kvalifikacija in zunanji pregled ostajata odprta.",
+  "translation_title": "Prevod",
+  "translation_notice": "Strojno podprt prevod angleške izdaje 0.2.1. Pregledal ga še ni inženir, ki je materni govorec slovenščine. Edino veljavno besedilo je angleško. Popravki so dobrodošli na github.com/gridpass/standards."
+}

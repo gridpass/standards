@@ -1,0 +1,10 @@
+{
+  "language_name": "suomi",
+  "eyebrow": "GridPassin tekninen määritys",
+  "subtitle": "Asiakaspuolen pätötehon oton ohjauksen toiminnallinen määritys ja vaatimustenmukaisuuden todentaminen",
+  "edition_line": "Painos 0.2.1 · Julkinen työluonnos, kommenttikierros · 10. joulukuuta 2026",
+  "status_title": "Tämän asiakirjan tila",
+  "status_text": "Ehdotettu tekninen määritys arvioitavaksi. Ei ole tunnustettu standardi, sertifiointijärjestelmä eikä käyttölupa. Fyysinen pätevöinti ja ulkopuolinen arviointi ovat edelleen avoinna.",
+  "translation_title": "Käännös",
+  "translation_notice": "Englanninkielisen painoksen 0.2.1 koneavusteinen käännös. Äidinkielinen insinööri ei ole vielä tarkastanut sitä. Englanninkielinen teksti on ainoa määräävä versio. Korjaukset ovat tervetulleita osoitteessa github.com/gridpass/standards."
+}

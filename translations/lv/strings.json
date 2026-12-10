@@ -1,0 +1,10 @@
+{
+  "language_name": "Latviešu",
+  "eyebrow": "GridPass tehniskā specifikācija",
+  "subtitle": "Funkcionālā specifikācija un atbilstības pārbaude aktīvās jaudas ņemšanas vadībai lietotāja pusē",
+  "edition_line": "Izdevums 0.2.1 · Publisks darba projekts, atsauksmju apkopošana · 2026. gada 10. decembrī",
+  "status_title": "Šā dokumenta statuss",
+  "status_text": "Piedāvātā tehniskā specifikācija izskatīšanai. Nav atzīts standarts, sertifikācijas shēma vai atļauja ekspluatācijai. Fiziskā kvalifikācija un ārējā izskatīšana joprojām ir atvērta.",
+  "translation_title": "Tulkojums",
+  "translation_notice": "Mašīnpalīdzībā veikts angļu valodas izdevuma 0.2.1 tulkojums. To vēl nav pārskatījis dzimtā valoda runājošs inženieris. Vienīgā autoritatīvā versija ir angļu valodas teksts. Labojumi ir laipni gaidīti: github.com/gridpass/standards."
+}

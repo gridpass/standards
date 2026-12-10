@@ -1,0 +1,10 @@
+{
+  "language_name": "Deutsch",
+  "eyebrow": "Technische Spezifikation von GridPass",
+  "subtitle": "Funktionale Spezifikation und Konformitätsverifikation für die kundenseitige Steuerung des Wirkleistungsbezugs",
+  "edition_line": "Edition 0.2.1 · Öffentlicher Arbeitsentwurf, Aufforderung zur Stellungnahme · 10. Dezember 2026",
+  "status_title": "Status dieses Dokuments",
+  "status_text": "Vorgeschlagene technische Spezifikation zur Prüfung. Keine anerkannte Norm, kein Zertifizierungssystem und keine Betriebserlaubnis. Die physikalische Qualifizierung und die externe Prüfung sind noch offen.",
+  "translation_title": "Übersetzung",
+  "translation_notice": "Maschinengestützte Übersetzung der englischen Edition 0.2.1. Sie wurde noch nicht von einem muttersprachlichen Ingenieur geprüft. Allein der englische Text ist verbindlich. Korrekturen sind willkommen unter github.com/gridpass/standards."
+}

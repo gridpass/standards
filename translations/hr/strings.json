@@ -1,0 +1,10 @@
+{
+  "language_name": "Hrvatski",
+  "eyebrow": "GridPass tehnička specifikacija",
+  "subtitle": "Funkcionalna specifikacija i provjera sukladnosti za regulaciju preuzimanja radne snage na strani kupca",
+  "edition_line": "Izdanje 0.2.1 · Javni radni nacrt, poziv na komentare · 10. prosinca 2026.",
+  "status_title": "Status ovog dokumenta",
+  "status_text": "Predložena tehnička specifikacija za pregled. Nije priznata norma, shema certifikacije niti dopuštenje za rad. Fizička kvalifikacija i vanjski pregled ostaju otvoreni.",
+  "translation_title": "Prijevod",
+  "translation_notice": "Strojno potpomognut prijevod engleskog izdanja 0.2.1. Još ga nije pregledao inženjer čiji je materinski jezik hrvatski. Jedina mjerodavna verzija je engleski tekst. Ispravci su dobrodošli na github.com/gridpass/standards."
+}

@@ -1,50 +1,67 @@
-# GP-FCC 0.2 | Public working draft — request for comments
+# GP-FCC: Flexible Connection Control
 
-**Flexible Connection Control — vendor-neutral specification for flexible active-power import.**
+**An open specification that lets a country move from firm-only grid connections to flexible connection agreements.**
 
-9 December 2026. Published for public technical review; not adopted by a standards body. Not a product certificate, grid code, installation approval or permission to operate. No proprietary GridPass software or customer data is included. This package is designed for review by network operators, equipment manufacturers, facility engineers, assessment bodies and independent implementers.
+Edition 0.2.1 · Public working draft, request for comments · 10 December 2026
 
-**Initial comment period: 9 December 2026 – 8 January 2027 (inclusive).** Submit technical comments via [GitHub issues](https://github.com/w1ne/gridpass-standards/issues). See [PUBLICATION.md](PUBLICATION.md) for comment and disposition rules, and [LICENSE.md](LICENSE.md) for the licensing split.
+[English](https://github.com/gridpass/standards/blob/main/README.md) · [Български](https://github.com/gridpass/standards/blob/main/translations/bg/README.md) · [Čeština](https://github.com/gridpass/standards/blob/main/translations/cs/README.md) · [Dansk](https://github.com/gridpass/standards/blob/main/translations/da/README.md) · [Deutsch](https://github.com/gridpass/standards/blob/main/translations/de/README.md) · [Ελληνικά](https://github.com/gridpass/standards/blob/main/translations/el/README.md) · [Español](https://github.com/gridpass/standards/blob/main/translations/es/README.md) · [Eesti](https://github.com/gridpass/standards/blob/main/translations/et/README.md) · [Suomi](https://github.com/gridpass/standards/blob/main/translations/fi/README.md) · [Français](https://github.com/gridpass/standards/blob/main/translations/fr/README.md) · [Gaeilge](https://github.com/gridpass/standards/blob/main/translations/ga/README.md) · [Hrvatski](https://github.com/gridpass/standards/blob/main/translations/hr/README.md) · [Magyar](https://github.com/gridpass/standards/blob/main/translations/hu/README.md) · [Italiano](https://github.com/gridpass/standards/blob/main/translations/it/README.md) · [Lietuvių](https://github.com/gridpass/standards/blob/main/translations/lt/README.md) · [Latviešu](https://github.com/gridpass/standards/blob/main/translations/lv/README.md) · [Malti](https://github.com/gridpass/standards/blob/main/translations/mt/README.md) · [Nederlands](https://github.com/gridpass/standards/blob/main/translations/nl/README.md) · [Polski](https://github.com/gridpass/standards/blob/main/translations/pl/README.md) · [Português](https://github.com/gridpass/standards/blob/main/translations/pt/README.md) · [Română](https://github.com/gridpass/standards/blob/main/translations/ro/README.md) · [Slovenčina](https://github.com/gridpass/standards/blob/main/translations/sk/README.md) · [Slovenščina](https://github.com/gridpass/standards/blob/main/translations/sl/README.md) · [Svenska](https://github.com/gridpass/standards/blob/main/translations/sv/README.md)
 
-[Download the PDF](GP-FCC-v0.2.pdf) · [Release archive](https://github.com/w1ne/gridpass-standards/releases/tag/v0.2)
+## Why it exists
 
-## Start here
+Factories, data centres, chargers and storage wait years for grid capacity. A flexible connection agreement lets a site connect now if it limits its power when the network is constrained. EU law asks every Member State for a framework for such agreements, and requires the connected site to install "a power control system that is certified by an authorised certifier" (Directive (EU) 2019/944, Article 6a).
 
-| File | Purpose |
-|---|---|
-| `GP-FCC-01.md` | Normative functional specification; 25 stable requirement IDs and deterministic control semantics. |
-| `GP-FCC-02.md` | Normative verification and assessment procedure; seven reference procedures (physical portions NOT RUN). |
-| `schemas/` | Three normative JSON Schemas for site profile, allowance and assessment result. Semantic checks are specified in GP-FCC-01. |
-| `profiles/` | Complete synthetic LAB-S1-01 profile and two variants; never use as a field configuration. |
-| `tests/` | Offline reference model and manually stated expected test vectors; no network or device control. |
-| `examples/` | Sample canonical allowance and generated reference-run evidence. |
-| `traceability.csv` | Every mandatory FCC requirement, reference tests/inspections and qualification gaps. |
-| `SITE_PROFILE_CHECKLIST.md` | Operator and installation input checklist; unresolved fields block field operation. |
-| `DESIGN_REFERENCES.md` | Existing specification patterns and open alignment work. |
-| `PUBLICATION.md` | Review, governance and licensing policy. |
-| `SHA256SUMS` | Checksums of the included source/evidence files. |
+No law says what that control system must do. GP-FCC does. It gives regulators and system operators one text to reference, manufacturers one behaviour to build, and assessors one method to test.
 
-## Reproduce the reference checks
+## What is in the package
 
-Use Python 3.10+ and the listed JSON Schema validator dependency in an isolated development environment.
+| Document | For whom | Content |
+|---|---|---|
+| [Transition guide](ADOPTION.md) | Ministries, regulators, system operators | The steps from firm-only connections to flexible agreements, model reference text, and where 12 European systems stand |
+| [National annex template](NATIONAL_ANNEX_TEMPLATE.md) | Regulators, system operators | The 29 decisions a country or operator makes: values, interface, assessors |
+| [GP-FCC 01](GP-FCC-01.md) | Manufacturers, site engineers | Functional specification: 25 requirements on limits, fallback, faults, restart and evidence |
+| [GP-FCC 02](GP-FCC-02.md) | Assessment bodies, laboratories | Assessment levels L0 to L3, the measurement decision rule and 7 reference procedures |
+| [Site profile checklist](SITE_PROFILE_CHECKLIST.md) | Operators, site owners | What must be known and approved before a site is enabled |
+| [Schemas](https://github.com/gridpass/standards/tree/main/schemas), [tests](https://github.com/gridpass/standards/tree/main/tests), [profiles](https://github.com/gridpass/standards/tree/main/profiles) | Implementers | 3 JSON Schemas, an offline reference model and 36 test scenarios |
+
+## How it works, in five rules
+
+1. The site has a fallback cap it may always import, and a maximum it may import only with permission.
+2. Permission is an allowance from the operator: a cap, a start and an end. A new allowance replaces the old one.
+3. Without a valid allowance, or when the link, the clock, the meter or the actuators are not healthy, the limit is the fallback cap.
+4. After a fault nothing comes back by itself. A fresh allowance and an authorised rearm are needed.
+5. Compliance is judged from an independent meter at the connection point, and measurement uncertainty counts against the site.
+
+A country sets the numbers (how fast, how accurate, which interface) in its national annex. The rules stay the same everywhere, so a controller assessed in one country can be accepted in another.
+
+## Status
+
+This is a working draft published for review. It is not a European standard, a certificate, a grid code or a permission to operate.
+
+- Comment period: 9 December 2026 to 8 January 2027. Comment through [GitHub issues](https://github.com/gridpass/standards/issues).
+- The 36 reference scenarios pass. They are offline and synthetic.
+- No hardware or installed site has been assessed. No independent implementation exists yet.
+- Edition 0.2.1 adds the transition guide, the national annex template, governance documents and translations. The normative text, schemas and tests are unchanged from 0.2.
+- The first profile, S1, covers one connection point, active-power import, one allowance at a time and a fixed fallback.
+
+## Use it
+
+Read the [transition guide](ADOPTION.md) first if you write rules, and [GP-FCC 01](GP-FCC-01.md) first if you build equipment.
+
+Run the reference checks with Python 3.10 or later:
 
 ```sh
-python -m venv .venv
-# activate the environment using the method appropriate for your OS
 python -m pip install -r tests/requirements.txt
-python tests/run_reference_tests.py --write-report
+python tests/run_reference_tests.py
 ```
 
-Expected: **36/36 reference scenarios PASS** (23 logical, 8 observation, 5 ceiling timeline), and 12 invalid profile variants rejected. These checks are a comparison against manually specified expected outcomes, not independent product validation. The oracle assumes synthetic readiness inputs and successful persistence; it does not implement a real gateway, control loop, clock, equipment interface, cryptography or a protective path. It must not be used to control equipment.
+The reference model is a test oracle. It must not be used to control equipment.
 
-## Scope and compatibility
+## Take part
 
-This version implements the S1 conceptual contract: single connection boundary, single time-bounded allowance, fixed fallback ceiling, positive active-power import. Dynamic fallback, export control, multi-feed constraints and specific operator wire profiles are out of scope. An S1 site must independently satisfy its other electrical and safety obligations. A valid JSON document is not a valid agreement or evidence of approved site settings.
+Anyone may comment, propose changes and take part in decisions on equal terms. See [governance](https://github.com/gridpass/standards/blob/main/GOVERNANCE.md) and [contributing](https://github.com/gridpass/standards/blob/main/CONTRIBUTING.md). Every comment gets a published answer in the [disposition log](https://github.com/gridpass/standards/blob/main/DISPOSITIONS.md).
 
-## Revision from v0.1
+Translations are machine-assisted and not yet reviewed by native-speaking engineers. The English text prevails. See the [translation policy](https://github.com/gridpass/standards/blob/main/translations/README.md) to correct or review one.
 
-The previous edition was a private research/scoping document. This draft replaces its broad proposed requirement family with a narrower normative scope and concrete verification contract. It preserves separation of legal authority, physical limits, failure handling and evidence. It does not import confidential correspondence, project data, financial assumptions or implementation findings. Wider functions from v0.1 require later profiles; they are not silently claimed as implemented.
+## Licence
 
-## Review status
-
-One reference implementation executed. Zero independent implementations verified. Hardware and site tests remain NOT RUN. Full clause mapping against prEN 50763 and other applicable paid normative texts remains open. See PUBLICATION.md for gates.
+Specification text, schemas and examples: CC BY 4.0. Reference test code: Apache-2.0. See [licensing](https://github.com/gridpass/standards/blob/main/LICENSE.md).

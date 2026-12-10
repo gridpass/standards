@@ -1,0 +1,10 @@
+{
+  "language_name": "English",
+  "eyebrow": "GridPass technical specification",
+  "subtitle": "Functional specification and conformance verification for customer-side active-power import control",
+  "edition_line": "Edition 0.2.1 · Public working draft, request for comments · 10 December 2026",
+  "status_title": "Status of this document",
+  "status_text": "Proposed technical specification for review. Not a recognised standard, certification scheme or permission to operate. Physical qualification and external review remain open.",
+  "translation_title": "Translation",
+  "translation_notice": "Machine-assisted translation of the English edition 0.2.1. It has not yet been reviewed by a native-speaking engineer. The English text is the only authoritative version. Corrections are welcome at github.com/gridpass/standards."
+}

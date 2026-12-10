@@ -1,0 +1,13 @@
+cff-version: 1.2.0
+message: "Cite the exact edition you used."
+title: "GP-FCC: Flexible Connection Control"
+type: report
+version: "0.2.1"
+date-released: "2026-12-10"
+authors:
+  - name: "GridPass contributors"
+url: "https://github.com/gridpass/standards"
+repository-code: "https://github.com/gridpass/standards"
+license: CC-BY-4.0
+abstract: "Open specification for customer-side power control systems under flexible grid connection agreements: functional requirements, conformance verification, schemas and reference tests."
+keywords: [flexible connection agreement, grid connection, power control system, conformance]

@@ -1,0 +1,10 @@
+{
+  "language_name": "Eesti",
+  "eyebrow": "GridPass tehniline spetsifikatsioon",
+  "subtitle": "Kliendipoolse aktiivvõimsuse impordi juhtimise funktsionaalne spetsifikatsioon ja vastavuse kontrollimine",
+  "edition_line": "Väljaanne 0.2.1 · Avalik tööversioon, ettepanekute kogumine · 10. detsember 2026",
+  "status_title": "Selle dokumendi staatus",
+  "status_text": "Tehniline spetsifikatsioon, mis on esitatud läbivaatamiseks. Ei ole tunnustatud standard, sertifitseerimiskava ega tegutsemisluba. Füüsiline kvalifitseerimine ja välisülevaatus on veel tegemata.",
+  "translation_title": "Tõlge",
+  "translation_notice": "Ingliskeelse väljaande 0.2.1 masinabil koostatud tõlge. Emakeelne insener ei ole seda veel läbi vaadanud. Ainus autoriteetne tekst on ingliskeelne. Parandusettepanekuid ootame aadressil github.com/gridpass/standards."
+}

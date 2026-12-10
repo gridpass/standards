@@ -1,0 +1,10 @@
+{
+  "language_name": "Français",
+  "eyebrow": "Spécification technique GridPass",
+  "subtitle": "Spécification fonctionnelle et vérification de conformité pour la commande du soutirage de puissance active côté client",
+  "edition_line": "Édition 0.2.1 · Projet de travail public, appel à commentaires · 10 décembre 2026",
+  "status_title": "Statut du présent document",
+  "status_text": "Spécification technique proposée pour examen. Elle ne constitue ni une norme reconnue, ni un schéma de certification, ni une autorisation d'exploiter. La qualification physique et l'examen externe restent ouverts.",
+  "translation_title": "Traduction",
+  "translation_notice": "Traduction assistée par machine de l'édition anglaise 0.2.1. Elle n'a pas encore été relue par un ingénieur de langue maternelle française. Le texte anglais est la seule version faisant foi. Les corrections sont les bienvenues à l'adresse github.com/gridpass/standards."
+}

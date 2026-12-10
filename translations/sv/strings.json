@@ -1,0 +1,10 @@
+{
+  "language_name": "Svenska",
+  "eyebrow": "Teknisk specifikation från GridPass",
+  "subtitle": "Funktionsspecifikation och verifiering av överensstämmelse för kundsidig styrning av import av aktiv effekt",
+  "edition_line": "Utgåva 0.2.1 · Offentligt arbetsutkast, begäran om synpunkter · 10 december 2026",
+  "status_title": "Dokumentets status",
+  "status_text": "Förslag till teknisk specifikation för granskning. Ingen erkänd standard, inget certifieringssystem och inget tillstånd att driva anläggning. Fysisk kvalificering och extern granskning är fortfarande öppna.",
+  "translation_title": "Översättning",
+  "translation_notice": "Maskinassisterad översättning av den engelska utgåvan 0.2.1. Den har ännu inte granskats av en ingenjör med svenska som modersmål. Den engelska texten är den enda auktoritativa versionen. Rättelser är välkomna på github.com/gridpass/standards."
+}

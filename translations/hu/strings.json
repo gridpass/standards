@@ -1,0 +1,10 @@
+{
+  "language_name": "Magyar",
+  "eyebrow": "GridPass műszaki specifikáció",
+  "subtitle": "Funkcionális specifikáció és megfelelőségi ellenőrzés a fogyasztói oldali hatásosteljesítmény-vételezés szabályozására",
+  "edition_line": "0.2.1 kiadás · Nyilvános munkaváltozat, észrevételek kérése · 2026. december 10.",
+  "status_title": "A dokumentum státusza",
+  "status_text": "Javasolt műszaki specifikáció felülvizsgálatra. Nem elismert szabvány, tanúsítási rendszer vagy üzemeltetési engedély. A fizikai minősítés és a külső felülvizsgálat még nyitott.",
+  "translation_title": "Fordítás",
+  "translation_notice": "Az angol 0.2.1 kiadás gépi támogatással készült fordítása. Magyar anyanyelvű mérnök még nem vizsgálta át. Az egyetlen hiteles változat az angol szöveg. A javításokat szívesen fogadjuk a github.com/gridpass/standards oldalon."
+}
