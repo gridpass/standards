@@ -34,7 +34,6 @@ fac2efec708ffa0eae574ae7503bdc2954e80af5ce9d868d30c385ae837b46c5  ./schemas/comm
 b0a1dbc8f551252f457c8b2c4f854ed415f571c20bb45a0196525641a11c44d3  ./schemas/profile.schema.json
 f1e7b0ae7f026a1c572b526c92f98d44f017a748ad4159d0293eeb7df3392bee  ./schemas/result.schema.json
 6c7e6f90eb0e0be3b538c061dc7ab15d6c84021a2d6a310ce29b404d1ec6b8a2  ./strings.json
-ce34a635570c7d02472181aba19d42fdb01e269508185607834a985816d7f889  ./tests/__pycache__/reference_model.cpython-313.pyc
 9caaf7113a1a8cd1faac16844bd3f6d91b7235636d407a6a23cad14f213de86f  ./tests/reference_model.py
 48bdd1a500202e6cd681cb6e978b2c525ce9fb262013f8ff4a9bd2bb46419130  ./tests/requirements.txt
 55b8bd25dd2c6e9325baf30dca04475b637c5ec93d930f05da6986159cba2554  ./tests/run_reference_tests.py
