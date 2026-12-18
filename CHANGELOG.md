@@ -3,6 +3,9 @@
 ## Unreleased
 
 - Added a worked example of a completed national annex with a matching site profile (`national/EXAMPLE/`).
+- Transition guide, sections 1 and 5: Denmark now has a national text that repeats the certified power control system requirement (Executive Order 890 of 9 October 2026). Updated the Denmark row with the order and with Energinet's notified method for demand in distribution grids, read on 18 December 2026. Same change in all 23 translations, machine-assisted. Informative text only; `GP-FCC-01.md`, `GP-FCC-02.md`, the schemas, profiles and test vectors are unchanged.
+- Added editor's working notes on Denmark (`national/DK/NOTES.md`). They are not a national annex and no Danish body has issued or reviewed them.
+- Recorded editor comments E-08 to E-10 from the Danish texts in `DISPOSITIONS.md`, deferred to 0.3.
 
 ## 0.2.1 — 10 December 2026
 
